@@ -1,0 +1,18 @@
+---
+// Image slot. Looks for public/images/<name>.(webp|avif|png|jpg|jpeg|svg) at build time.
+// Missing file -> shows the default slot (e.g. an inline SVG) or a neutral placeholder.
+// Spec for each slot lives next to it as public/images/<name>.txt
+import fs from 'node:fs';
+import path from 'node:path';
+interface Props { name: string; alt?: string; w: number; h: number; caption?: string; class?: string; eager?: boolean; optional?: boolean }
+const { name, alt = '', w, h, caption, eager = false, optional = false } = Astro.props;
+const dir = path.join(process.cwd(), 'public', 'images');
+const ext = ['webp', 'avif', 'png', 'jpg', 'jpeg', 'svg'].find((e) => fs.existsSync(path.join(dir, `${name}.${e}`)));
+const has = Astro.slots.has('default');
+const hide = optional && !ext && !import.meta.env.DEV; // optional slots (lesson covers) render nothing until the image exists
+---
+{!hide && <figure class:list={['fc-pic', Astro.props.class]} style={`--ar:${w}/${h}`} data-slot={name}>
+	{ext ? <img src={`/images/${name}.${ext}`} alt={alt} width={w} height={h} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+		: <div class="ph">{has ? <slot /> : (import.meta.env.DEV ? <span>{alt || name}<small>images/{name}.webp · {w}×{h}</small></span> : null)}</div>}
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>}

@@ -1,0 +1,192 @@
+---
+title: Emergency fund, the answer to small risks
+description: "Design your fund size, where to keep it, how to build it and the rule for using it, with your own numbers."
+path: resilience
+engineLink: emergency-fund
+concepts: [emergency-fund, small-risks, liquidity, inflation]
+sidebar:
+  order: 4
+---
+
+import Callout from '@fc/Callout.astro';
+import Say from '@fc/Say.astro';
+import Figure from '@fc/Figure.astro';
+import Spoiler from '@fc/Spoiler.astro';
+import Ask from '@fc/Ask.astro';
+import Think from '@fc/Think.astro';
+import Mission from '@fc/Mission.astro';
+import StudioCTA from '@fc/StudioCTA.astro';
+import Calc from '@fc/Calc.astro';
+import Cards from '@fc/Cards.astro';
+import Worksheet from '@fc/Worksheet.astro';
+import Pic from '@fc/Pic.astro';
+
+<Pic name="lessons/emergency-fund-cover" alt="An emergency-fund umbrella in a rain of surprise costs" w={1280} h={560} class="cover" optional />
+
+The decision for this lesson: **set a target number for your emergency fund today and activate the first automatic deposit.** An emergency fund is not an investment; it is money that stops you from borrowing or selling assets in a hurry when a shock arrives.
+
+<Say who="teacher">Your car breaks down tonight and the repair costs a month of income. Where does the money come from?</Say>
+<Say who="student">A loan... or a credit card.</Say>
+
+<Ask id="ef-first-move" type="poll" question="A surprise bill equal to one month of income lands. What do you do first?" options={[
+	{ text: 'Use my cash savings', why: 'This is the pattern we aim for: the shock arrives and the plan does not break.' },
+	{ text: 'Borrow', why: 'Borrowing in a crisis usually comes with worse terms and more stress.' },
+	{ text: 'Sell an asset', why: 'Forced sales usually happen at a bad price.' },
+	{ text: 'I have no way to cover it', why: 'This is exactly where an emergency fund helps.' },
+]} />
+
+## Why does this fund matter more than returns?
+
+Reports and studies such as those published by Pew and the CFPB find that households with even a small cash cushion fall behind on payments less often after a shock. The fund's value is in "keeping the rest of the plan calm": budgets, instalments and long-term investing fall apart at the first shock when no fund exists.
+
+<Callout type="myth" title="Common belief">
+"Emergency fund money is idle; it should be invested."
+
+An emergency fund is not meant to earn returns. Its job is to keep shocks from forcing you to borrow or sell assets in a hurry. Measure its value by the cost it keeps away, not by a percentage yield.
+</Callout>
+
+## Small risks and big risks
+
+<Figure caption="Two kinds of risk, two tools">
+<svg class="fc-svg" viewBox="0 0 360 410" role="img" aria-label="Cover small risks with cash. Hand big risks to insurance."><rect class="a" x="10" y="10" width="340" height="170" rx="16"/><text class="t" x="180" y="46">Small risks</text><text class="s" x="180" y="76">Sudden appliance repair</text><text class="s" x="180" y="100">A fine or a small bill</text><text class="s" x="180" y="124">A few weeks of low income</text><rect class="pa" x="80" y="146" width="200" height="30" rx="15"/><text class="w" x="180" y="167">Emergency fund</text><rect class="b" x="10" y="200" width="340" height="170" rx="16"/><text class="t" x="180" y="236">Big risks</text><text class="s" x="180" y="266">Serious, costly illness</text><text class="s" x="180" y="290">Major accident to home or car</text><text class="s" x="180" y="314">Heavy financial liability</text><rect class="pb" x="80" y="336" width="200" height="30" rx="15"/><text class="w" x="180" y="357">Insurance</text><text class="foot" x="180" y="398">Cover small risks with cash. Hand big risks to insurance.</text></svg>
+</Figure>
+
+An emergency fund is for **small, likely** risks. **Big, unlikely** risks (serious illness, major accidents) must be covered by insurance and risk management, because no personal fund has the capacity for them.
+
+<Ask id="ef-small-risk" question="Which one is a small risk that an emergency fund should cover?" options={[
+	{ text: 'A sudden fridge repair', correct: true, why: 'Correct: a limited cost you cannot predict, which cash can absorb.' },
+	{ text: 'A serious, costly illness', why: 'A big risk; the answer is insurance and risk management.' },
+	{ text: 'Total damage to your home', why: 'A big, unlikely risk: insurance.' },
+]} />
+
+## How much is enough? The size ladder
+
+<Figure caption="The size ladder: from one typical shock to several months of essential costs">
+<svg class="fc-svg" viewBox="0 0 340 256" role="img" aria-label="Emergency fund size ladder"><rect class="a" x="12" y="180" width="72" height="40" rx="8"/><text class="t" x="48" y="210" style="font-size:16px">Starter</text><text class="s" x="48" y="244" style="font-size:12px">One typical shock</text><rect class="a" x="94" y="140" width="72" height="80" rx="8"/><text class="t" x="130" y="170" style="font-size:16px">1 month</text><text class="s" x="130" y="244" style="font-size:12px">Minimum buffer</text><rect class="c" x="176" y="90" width="72" height="130" rx="8"/><text class="t" x="212" y="120" style="font-size:16px">3 months</text><text class="s" x="212" y="244" style="font-size:12px">Common target</text><rect class="b" x="258" y="40" width="72" height="180" rx="8"/><text class="t" x="294" y="70" style="font-size:16px">6+ months</text><text class="s" x="294" y="244" style="font-size:12px">Irregular income</text></svg>
+</Figure>
+
+<Callout type="formula" title="Fund size">
+Fund target = essential monthly costs × months of cover
+</Callout>
+
+3 to 6 months is a common guide, not a law. Move it up or down using these factors:
+
+| Factor | Toward more months | Toward fewer months |
+|---|---|---|
+| Income stability | Freelance, commission, seasonal | Fixed salary, stable job |
+| Dependants | Children or parents you support | No dependants |
+| Household income | One earner | Two independent incomes |
+| Insurance | No supplementary health or car cover | Full coverage |
+
+<Callout type="example">
+A freelancer with one income, two children, essential costs of 25 million and no supplementary insurance: 6 months means 150 million. A salaried employee with a working partner, full insurance and essential costs of 20 million: 3 months means 60 million. (Numbers are illustrative.)
+</Callout>
+
+<Calc kind="fund" />
+
+<Ask id="ef-size" question="A freelancer, sole earner, two children, no supplementary insurance. Which target is more reasonable?" options={[
+	{ text: 'One month of essential costs', why: 'Too little for this profile; one month is a first step, not the target.' },
+	{ text: 'Six months or more', correct: true, why: 'Correct: irregular income, a single source and dependants create higher risk.' },
+	{ text: 'One typical shock is enough', why: 'One typical shock is the starter step; it does not cover a multi-month income loss.' },
+]} />
+
+## Where to keep it? Three properties
+
+For an emergency fund, judge by these three properties instead of "highest yield":
+
+1. **Liquidity:** reachable within one or two days without a heavy penalty.
+2. **Stability of the principal:** low short-term fluctuation, because you may need it that very day.
+3. **Useful friction:** kept apart from your daily spending account so it does not tempt you.
+
+A simple tiered structure: **tier one** a small amount of cash on hand (about half to one month), **tier two** a bank deposit with quick withdrawal, **tier three** (optional) liquid instruments with low value risk. The terms and rates of instruments change; before choosing, ask the official source of that instrument about withdrawal time and conditions and about principal risk.
+
+<Callout type="warning">
+An emergency fund is not a bet on rising asset prices. Volatile assets (currency, gold, shares) may hold value over the long run, but they fluctuate in the short run and may be worth less on exactly the day you need them. We unpack this in the "Investment Literacy" path.
+</Callout>
+
+<Ask id="ef-where" type="poll" question="Where is your emergency saving (if any) mostly kept right now?" options={[
+	{ text: 'A separate bank account', why: 'A good structure; check withdrawal terms and that it is apart from daily spending.' },
+	{ text: 'With my current and daily spending account', why: 'Accessible but it mixes with daily spending; consider separating it.' },
+	{ text: 'Assets such as currency or gold', why: 'They may hold value but fluctuate; for an emergency fund, liquidity at a known value matters more.' },
+	{ text: 'I have none', why: 'Start with the first tier; a small but automatic amount.' },
+]} />
+
+## Inflation, purchasing power and review
+
+Inflation reduces the purchasing power of cash, so the "fund target" does not stay fixed. Two actions: update the target every 6 months with current essential costs, and adjust the monthly deposit to match. This tool shows why:
+
+<Callout type="example">
+100 million today at 30% yearly inflation needs about 220 million in three years to buy the same thing; equivalently, today's 100 million has the purchasing power of about 45 million. (Numbers are illustrative, not a forecast.)
+</Callout>
+
+<Calc kind="inflation" />
+
+## How do we build it?
+
+1. **Starter amount:** at least one typical shock or half to one month of costs.
+2. **Automatic deposit** on payday to a separate account (budgeting lesson).
+3. **Windfall rule:** part of any bonus goes to the fund.
+4. **Timeline:** use the calculator to see how many months remain at your current deposit.
+
+<Calc kind="fundplan" />
+
+<Callout type="example">
+Target 60 million, balance 6 million, monthly deposit 3 million: 18 months. Raising the deposit to 4.5 million brings it to 12 months. (Numbers are illustrative.)
+</Callout>
+
+## The rule of use: three questions
+
+Before withdrawing from the fund ask: **1) Is it unexpected? 2) Is it necessary? 3) Is it urgent?** If any answer is "no", fund it elsewhere: the flexible budget or the periodic-costs account. After any withdrawal, refilling the fund becomes the first priority of the "future" bucket.
+
+<Ask id="ef-use" question="Which item is funded from the emergency fund using the three questions (unexpected, necessary, urgent)?" options={[
+	{ text: 'A 40% laptop sale', why: 'Neither necessary nor urgent; use the flexible bucket or a separate goal.' },
+	{ text: 'A sudden fridge breakdown needing urgent repair', correct: true, why: 'Correct: unexpected, necessary and urgent.' },
+	{ text: 'The family summer trip', why: 'It is planned; it belongs in the periodic-costs account or the flexible bucket.' },
+]} />
+
+<Think id="ef-essentials">
+If your income stopped for two months, which costs could you not cut?
+<Fragment slot="answer">Usually: housing, food, essential transport, loan instalments and medicine or care. These form the base of your "essential monthly costs" number and set the size of the fund target.</Fragment>
+</Think>
+
+A practical tip: <Spoiler id="ef-spoiler">make the first deposit today, even a small one; building the habit matters more than the starting amount.</Spoiler>
+
+## Common mistakes
+
+- You mix the fund with your daily spending account; if it is not separate, it gets spent.
+- You set the target once and never update it for inflation and life changes.
+- You choose volatile instruments for the fund chasing higher returns.
+- After a withdrawal, you forget to refill it.
+- You treat a "predictable periodic cost" as an emergency and drain the fund early.
+
+<Worksheet file="/worksheets/emergency-fund-en.html" title="Download the fund design worksheet" />
+
+<Mission id="ef-week1" items={[
+	'Write down my essential monthly costs',
+	'Pick months of cover using the factors table',
+	'Calculate the fund target',
+	'Choose a separate place for the fund',
+	'Deposit the first amount this week',
+	'Activate a monthly automatic deposit',
+]} />
+
+## Quick review
+
+<Cards id="ef-cards" items={[
+	{ front: 'Emergency fund', back: 'Cash for small risks; not an investment.' },
+	{ front: 'Big risk', back: 'The answer is insurance and risk management.' },
+	{ front: 'Fund target', back: 'Essential monthly costs × months of cover; tune to your situation.' },
+	{ front: 'Three properties', back: 'Liquidity, principal stability, useful friction.' },
+	{ front: 'Three withdrawal questions', back: 'Unexpected? Necessary? Urgent? If not, fund it elsewhere.' },
+]} />
+
+<StudioCTA lesson="emergency-fund" text="A 12-month simulation with surprise shocks" />
+
+## Sources
+
+- CFPB, An essential guide to building an emergency fund.
+- Pew Charitable Trusts (2015). The Role of Emergency Savings in Family Financial Security.
+- Lusardi, A., Schneider, D. and Tufano, P. (2011). Financially Fragile Households: Evidence and Implications. Brookings Papers on Economic Activity.
+- Thaler, R. (1999). Mental Accounting Matters. Journal of Behavioral Decision Making, 12(3).
+
+Example numbers are illustrative and this lesson is not personal financial advice; terms and rates of financial instruments change and should be checked with the official source.

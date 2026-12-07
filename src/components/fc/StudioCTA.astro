@@ -1,0 +1,22 @@
+---
+import { t, locOf } from '../../lib/i18n';
+interface Props { lesson: string; title?: string; text?: string }
+const { lesson, title, text } = Astro.props;
+const l = locOf(Astro.url, Astro.currentLocale);
+const base = (import.meta.env.PUBLIC_HORMAT_URL as string | undefined) ?? '';
+const href = `${base}/lessons/${lesson}`; // path is an assumption: confirm in S4 against Hormat routes
+---
+<aside class="fc-cta">
+	<p>{title ?? t(l, 'studio')}{text && <small>{text}</small>}</p>
+	<a class="fc-btn" href={href} data-cta={lesson}>{l === 'en' ? 'Open Hormat Studio' : 'ورود به استودیو حرمت'}</a>
+</aside>
+<script>
+	import { getAid, track } from '../../lib/fc';
+	document.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((a) => {
+		const u = new URL(a.href, location.href);
+		u.searchParams.set('aid', getAid());
+		u.searchParams.set('from', location.pathname);
+		a.href = u.toString();
+		a.addEventListener('click', () => track('cta_click', { lesson: a.dataset.cta }));
+	});
+</script>

@@ -1,0 +1,74 @@
+---
+import { labelsFor, locOf } from '../lib/i18n';
+const l = locOf(Astro.url, Astro.currentLocale);
+---
+<span class="fc-hl-cfg" data-labels={labelsFor(l, ['highlight', 'remove'])} hidden></span>
+<script>
+	// Local-only highlights on lesson pages (text selected inside ONE text node; re-applied by text match on load).
+	import { load, save, track } from '../lib/fc';
+	const content = document.querySelector<HTMLElement>('.sl-markdown-content');
+	const cfg = document.querySelector<HTMLElement>('.fc-hl-cfg');
+	if (content && cfg && location.pathname.includes('/learn/')) {
+		const L = JSON.parse(cfg.dataset.labels!);
+		const key = 'hl:' + location.pathname;
+		type Hl = { text: string; ts: number; title: string };
+		const list = load<Hl[]>(key, []);
+		const skip = '.fc-spoiler, .fc-ask, .fc-think, .fc-mission, .fc-cards, .fc-calc, .fc-say, button, textarea, input, svg, mark';
+
+		function wrap(text: string): boolean {
+			const w = document.createTreeWalker(content!, NodeFilter.SHOW_TEXT);
+			let n: Node | null;
+			while ((n = w.nextNode())) {
+				const p = n.parentElement!;
+				if (p.closest(skip)) continue;
+				const i = n.nodeValue!.indexOf(text);
+				if (i < 0) continue;
+				const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + text.length);
+				const m = document.createElement('mark'); m.className = 'fc-hl'; m.title = L.remove;
+				r.surroundContents(m); return true;
+			}
+			return false;
+		}
+		list.forEach((h) => wrap(h.text));
+
+		const btn = document.createElement('button');
+		btn.type = 'button'; btn.className = 'fc-hl-btn'; btn.textContent = '✎ ' + L.highlight; btn.hidden = true;
+		document.body.appendChild(btn);
+		let pending: Range | null = null;
+		let t: number | undefined;
+		document.addEventListener('selectionchange', () => {
+			window.clearTimeout(t);
+			t = window.setTimeout(() => {
+				const s = getSelection();
+				if (!s || s.isCollapsed || s.rangeCount === 0) { btn.hidden = true; return; }
+				const r = s.getRangeAt(0);
+				const txt = s.toString().trim();
+				const ok = r.startContainer === r.endContainer && r.startContainer.nodeType === 3 && content.contains(r.startContainer)
+					&& !(r.startContainer.parentElement as HTMLElement).closest(skip) && txt.length >= 3 && txt.length <= 300 && txt === s.toString();
+				if (!ok) { btn.hidden = true; return; }
+				pending = r.cloneRange();
+				const b = r.getBoundingClientRect();
+				btn.style.top = Math.max(8, b.top - 44) + 'px';
+				btn.style.left = Math.min(innerWidth - 120, Math.max(8, b.left + b.width / 2 - 50)) + 'px';
+				btn.hidden = false;
+			}, 250);
+		});
+		btn.addEventListener('pointerdown', (e) => e.preventDefault()); // keep the selection alive
+		btn.addEventListener('click', () => {
+			if (!pending) return;
+			const text = pending.toString();
+			const m = document.createElement('mark'); m.className = 'fc-hl'; m.title = L.remove;
+			pending.surroundContents(m);
+			list.push({ text, ts: Date.now(), title: document.title.split('|')[0].trim() });
+			save(key, list); track('highlight_add', { len: text.length });
+			getSelection()?.removeAllRanges(); btn.hidden = true; pending = null;
+		});
+		content.addEventListener('click', (e) => {
+			const m = (e.target as HTMLElement).closest<HTMLElement>('mark.fc-hl');
+			if (!m) return;
+			const i = list.findIndex((h) => h.text === m.textContent);
+			if (i >= 0) { list.splice(i, 1); save(key, list); }
+			const p = m.parentNode!; m.replaceWith(...m.childNodes); p.normalize();
+		});
+	}
+</script>

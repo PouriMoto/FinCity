@@ -1,0 +1,180 @@
+---
+title: Budgeting, three buckets and one monthly decision
+description: "Build a flexible budget: three buckets, paying yourself first, budgeting on irregular income and a 20-minute monthly review."
+path: resilience
+access: member
+engineLink: budgeting
+concepts: [budget, three-buckets, pay-yourself-first, monthly-review]
+sidebar:
+  order: 3
+  badge:
+    text: Sign up
+    variant: tip
+---
+
+import Callout from '@fc/Callout.astro';
+import Say from '@fc/Say.astro';
+import Figure from '@fc/Figure.astro';
+import Spoiler from '@fc/Spoiler.astro';
+import Ask from '@fc/Ask.astro';
+import Think from '@fc/Think.astro';
+import Mission from '@fc/Mission.astro';
+import StudioCTA from '@fc/StudioCTA.astro';
+import Calc from '@fc/Calc.astro';
+import Cards from '@fc/Cards.astro';
+import Worksheet from '@fc/Worksheet.astro';
+import Pic from '@fc/Pic.astro';
+
+<Pic name="lessons/budgeting-cover" alt="Three buckets for splitting monthly income" w={1280} h={560} class="cover" optional />
+
+The decision for this lesson: **before next month starts, split your income into three buckets and move the "future" share on payday itself.** A budget means deciding before you spend, not auditing afterwards.
+
+<Say who="teacher">A budget is not a cage; it is a decision tool. Every toman gets a job before it reaches your hand.</Say>
+<Say who="student">But I have written budgets several times and dropped them two weeks later.</Say>
+
+<Ask id="bd-why" type="poll" question="What happened the last time you wrote a budget?" options={[
+	{ text: 'I kept it up until month end', why: 'Great; the next step is a monthly review so it stays in tune with life.' },
+	{ text: 'I kept it a few weeks, then dropped it', why: 'The most common case. Usually the budget was too strict or never reviewed.' },
+	{ text: 'I never wrote one', why: 'No problem; start with a simple three-bucket structure.' },
+	{ text: 'I wrote it but it broke on day one', why: 'The numbers probably did not come from real past months; the previous lesson (cash flow) builds exactly that.' },
+]} />
+
+## Why do most budgets fail?
+
+Budgets usually collapse for three reasons: **first**, they are too strict and leave no room for normal life; **second**, they are not built from real numbers of past months; **third**, they are never reviewed. A good budget is a small system that realigns with reality every month, not a document written once.
+
+<Callout type="myth" title="Common belief">
+"A budget means saying no to everything."
+
+A successful budget deliberately funds the things that matter to you, including leisure and your future share. Its goal is not "spending less"; it is "spending on purpose".
+</Callout>
+
+## Three buckets: essential, flexible, future
+
+Put every toman of income into one of three buckets:
+
+- **Essential:** things without which daily life breaks down: housing, basic food, necessary transport, instalments, healthcare, essential periodic costs.
+- **Flexible:** things you like but can scale up or down: going out, subscriptions, non-essential clothing, travel.
+- **Future:** paying your future self: emergency fund, goals, extra debt payments, long-term saving.
+
+<Figure caption="Example split of a 30 million income (a starting point, not a rule)">
+<svg class="fc-svg" viewBox="0 0 340 168" role="img" aria-label="Three budget buckets"><rect class="b" x="20" y="40" width="192" height="64" rx="10"/><text class="v" x="116.0" y="78" style="font-size:16px">60%</text><text class="s" x="116.0" y="128">Essential</text><text class="s" x="116.0" y="148">۱۸</text><rect class="c" x="212" y="40" width="64" height="64" rx="10"/><text class="v" x="244.0" y="78" style="font-size:16px">20%</text><text class="s" x="244.0" y="128">Flexible</text><text class="s" x="244.0" y="148">۶</text><rect class="a" x="276" y="40" width="64" height="64" rx="10"/><text class="v" x="308.0" y="78" style="font-size:16px">20%</text><text class="s" x="308.0" y="128">Future</text><text class="s" x="308.0" y="148">۶</text><text class="foot" x="170" y="24">Income 30 million (illustrative)</text></svg>
+</Figure>
+
+The 50/30/20 ratio (essential, flexible, future) that Elizabeth Warren and Amelia Tyagi describe in "All Your Worth" is a well-known reference. But it is a **starting point**, not a law: where housing is expensive, the essential share grows. What matters is seeing the three buckets and tuning them on purpose.
+
+<Callout type="formula" title="Working rule">
+Future share = 100% − essential − flexible
+
+If the answer is negative, you have planned to spend more than you earn.
+</Callout>
+
+<Callout type="example">
+Income 30 million; essential 60% = 18, flexible 20% = 6, future 20% = 6 million. If essential rises to 70% (21 million) and flexible stays 20%, the future share drops to 10% (3 million). (Numbers are illustrative.)
+</Callout>
+
+<Calc kind="buckets" />
+
+## When essential is above 60%
+
+Many households have a high essential share in practice. You have three levers, each with its own timescale:
+
+| Lever | Example | Time to effect |
+|---|---|---|
+| Reduce essential outflow | Negotiate rent, review transport, plan food shopping | Weeks to months |
+| Raise income | Skills and side income, a salary review (later lessons) | Months to a year |
+| Redefine the buckets | Cut flexible for now, but never set future to zero | This month |
+
+<Think id="bd-levers">
+Which lever is more realistic for your situation, and why?
+<Fragment slot="answer">A good combination is usually: this month, trim the flexible bucket so the future share stays at least 5%, set a 3 to 6 month review for housing and transport, and pursue income as a separate project.</Fragment>
+</Think>
+
+<Ask id="bd-over" question="Income is 30 million and essential costs are 21 million (70%). What is the first sensible move?" options={[
+	{ text: 'Set the future share to zero to ease the pressure', why: 'A zero future share means the first surprise shock pulls you back into debt.' },
+	{ text: 'Keep the future share at least 5%, trim flexible, and plan long-term for housing and income', correct: true, why: 'Correct: it keeps security and also has a plan for the root of the problem.' },
+	{ text: 'Borrow to balance the books', why: 'Borrowing to cover essential shortage moves the problem into the future and raises the essential share in later months.' },
+]} />
+
+## Pay yourself first
+
+The most important budgeting habit: **separate the future share on payday, not at month end.** If you wait for "whatever is left", usually nothing is. Two mechanisms:
+
+1. **Automatic transfer** on payday (or the day after) to a separate account.
+2. **Separate or named accounts** for each goal: emergency fund, periodic costs, goals.
+
+<Callout type="warning">
+Do not merge your daily spending account with your future account. When future money is visible and within reach, it is easier to spend.
+</Callout>
+
+<Ask id="bd-auto" type="poll" question="How is your monthly saving separated right now?" options={[
+	{ text: 'Automatically, on payday', why: 'The best case; the decision is made once, not every month.' },
+	{ text: 'Manually, at the start of the month', why: 'Fine as long as it stays consistent; one forgotten month breaks the habit.' },
+	{ text: 'Whatever is left at month end', why: 'This pattern usually leaves nothing; separate the future first.' },
+	{ text: 'I do not separate any', why: 'Start with a small amount; building the habit matters more than the amount.' },
+]} />
+
+## Budgeting on irregular income
+
+If your income changes month to month, build the budget on your "income floor" (previous lesson). Split any amount above the floor with a pre-decided rule so you do not make emotional decisions in the moment.
+
+<Callout type="example">
+Income floor 18 million; this month 32 million arrived. The 14 million surplus splits 50/30/20: 7 million future, 4.2 million buffer for low months, 2.8 million reward and leisure. (Numbers are illustrative.)
+</Callout>
+
+<Ask id="bd-var" question="Your floor is 18 million and this month you earned 32 million. You split the 14 million surplus 50/30/20 (future, low-month buffer, reward). How much goes to “future”?" options={[
+	{ text: '7 million', correct: true, why: 'Correct: 50% of 14 million.' },
+	{ text: '4.2 million', why: 'That is the 30% share, the low-month buffer.' },
+	{ text: '14 million', why: 'That is the whole surplus; you have not applied the split.' },
+]} />
+
+## The 20-minute monthly review
+
+A budget stays alive through one short monthly session. Fixed agenda:
+
+1. **Actual versus plan:** compare each bucket and each big category.
+2. **Red categories:** write one line explaining any gap above 10% (an event or a habit?).
+3. **Transfers:** confirm the future share and periodic costs were actually moved.
+4. **Adjust next month:** update numbers for new circumstances and set one small action.
+
+## Common mistakes
+
+- You write the budget once and never review it; six months later it is far from reality.
+- You make the "other" bucket large and the budget becomes meaningless.
+- You put the future share "after everything else"; it must be separated first.
+- You write the budget with dream numbers instead of real numbers from past months.
+- You treat one bad month as proof the whole system failed; the system has review and tuning for exactly that.
+
+<Spoiler block id="bd-spoiler">Last note: a budget that works 80% of months and is tuned every month beats a "perfect" one written once.</Spoiler>
+
+<Worksheet file="/worksheets/budgeting-en.html" title="Download the monthly budget worksheet" />
+
+<Mission id="bd-month1" items={[
+	'Define my monthly income or income floor',
+	'Sort last month spending into the three buckets',
+	'Calculate each bucket share as a percentage',
+	'If essential is above 60%, pick one lever to work on',
+	'Set up one automatic transfer for payday',
+	'Put the 20-minute monthly review in my calendar',
+]} />
+
+## Quick review
+
+<Cards id="bd-cards" items={[
+	{ front: 'Three buckets', back: 'Essential, flexible, future; every toman goes in one.' },
+	{ front: '50/30/20', back: 'A reference starting point; tune it to your housing cost and situation.' },
+	{ front: 'Pay yourself first', back: 'Separate the future share on payday, automatically.' },
+	{ front: 'Irregular surplus', back: 'Split anything above the floor with a pre-decided rule.' },
+	{ front: 'Monthly review', back: 'Actual vs plan, red categories, transfers, adjust.' },
+]} />
+
+<StudioCTA lesson="budgeting" text="Lay out a month of budget in the Studio" />
+
+## Sources
+
+- Warren, E. and Tyagi, A. W. (2005). All Your Worth: The Ultimate Lifetime Money Plan. Free Press.
+- Thaler, R. (1999). Mental Accounting Matters. Journal of Behavioral Decision Making, 12(3).
+- Lusardi, A. and Mitchell, O. (2014). The Economic Importance of Financial Literacy. Journal of Economic Literature, 52(1).
+- CFPB, Your Money, Your Goals (budgeting toolkit).
+
+Example numbers are illustrative and this lesson is not personal financial advice; adjust the ratios to your own situation.

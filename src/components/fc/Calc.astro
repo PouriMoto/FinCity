@@ -1,0 +1,38 @@
+---
+import { t, locOf } from '../../lib/i18n';
+import { CALCS, type Kind } from '../../lib/calc';
+interface Props { kind: Kind }
+const { kind } = Astro.props;
+const l = locOf(Astro.url, Astro.currentLocale);
+const lang = l === 'en' ? 'en' : 'fa';
+---
+<section class="fc-calc" data-kind={kind} data-lang={lang}>
+	{CALCS[kind].map((f) => (
+		<label>
+			<span>{f[lang]}</span>
+			<input type="number" inputmode="decimal" name={f.k} value={f.v} min={f.min ?? 0} max={f.max} step="any" dir="ltr" />
+		</label>
+	))}
+	<div class="out" aria-live="polite"></div>
+	<p class="fc-note">{t(l, 'calcNote')}</p>
+</section>
+<script>
+	import { track } from '../../lib/fc';
+	import { compute, type Kind } from '../../lib/calc';
+	document.querySelectorAll<HTMLElement>('.fc-calc').forEach((root) => {
+		const lang = root.dataset.lang === 'en' ? 'en' : 'fa';
+		const kind = root.dataset.kind as Kind;
+		const fmt = (n: number) => n.toLocaleString(lang === 'en' ? 'en-US' : 'fa-IR', { maximumFractionDigits: 1 });
+		const out = root.querySelector<HTMLElement>('.out')!;
+		let used = false;
+		const calc = () => {
+			const v: Record<string, number> = {};
+			root.querySelectorAll<HTMLInputElement>('input').forEach((i) => { v[i.name] = Math.max(0, Number(i.value) || 0); });
+			out.replaceChildren();
+			compute(kind, v, lang, fmt).forEach((line) => { const d = document.createElement('div'); d.textContent = line; out.append(d); });
+			if (!used) { used = true; track('calc_use', { kind }); }
+		};
+		root.addEventListener('input', calc);
+		calc(); used = false;
+	});
+</script>

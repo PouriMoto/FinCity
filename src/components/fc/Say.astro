@@ -1,0 +1,10 @@
+---
+import { t, locOf } from '../../lib/i18n';
+interface Props { who?: 'teacher' | 'student'; name?: string }
+const { who = 'teacher', name } = Astro.props;
+const label = name ?? t(locOf(Astro.url, Astro.currentLocale), who);
+---
+<div class="fc-say" data-who={who}>
+	<div class="av" aria-hidden="true">{[...label][0]}</div>
+	<div class="bub"><span class="who">{label}</span><slot /></div>
+</div>

@@ -1,0 +1,174 @@
+---
+title: Debt and obligations, a map of every instalment and cheque
+description: "Put every debt and obligation on one map, measure the instalment-to-income ratio and choose a repayment method that fits you."
+path: resilience
+engineLink: debt
+concepts: [debt, debt-to-income, snowball-avalanche, obligations-map]
+sidebar:
+  order: 5
+---
+
+import Callout from '@fc/Callout.astro';
+import Say from '@fc/Say.astro';
+import Figure from '@fc/Figure.astro';
+import Spoiler from '@fc/Spoiler.astro';
+import Ask from '@fc/Ask.astro';
+import Think from '@fc/Think.astro';
+import Mission from '@fc/Mission.astro';
+import StudioCTA from '@fc/StudioCTA.astro';
+import Calc from '@fc/Calc.astro';
+import Cards from '@fc/Cards.astro';
+import Worksheet from '@fc/Worksheet.astro';
+import Pic from '@fc/Pic.astro';
+
+<Pic name="lessons/debt-cover" alt="Debt repayment steps leading to an open door" w={1280} h={560} class="cover" optional />
+
+The decision for this lesson: **write every debt and obligation into one table, calculate the instalment-to-income ratio and choose a repayment method.** Debt is not inherently good or bad; what is dangerous is unseen, badly timed debt.
+
+<Say who="teacher">When debts are scattered, every instalment is a small surprise. When they are on one map, it is just a monthly plan.</Say>
+<Say who="student">I do not know exactly how many instalments and cheques I have or when they fall due.</Say>
+
+<Ask id="db-good" type="poll" question="Which statement seems more correct to you?" options={[
+	{ text: 'Debt is always bad', why: 'Debt that creates income or buys something of lasting value can be reasonable; cost and ability to repay are what matter.' },
+	{ text: 'Debt is a tool; cost and ability to pay decide', why: 'The balanced view: a tool, but you must see interest, penalties and timing pressure.' },
+	{ text: 'In high inflation debt automatically helps me', why: 'Only if your income keeps pace with inflation and you pay every month; late fees and penalties erase that advantage.' },
+]} />
+
+## Debt is a tool, not an identity
+
+Debt has real costs: interest and fees, late penalties, narrowed future choices and stress. Yet it is sometimes a rational tool: a loan that builds a skill or income, or a purchase with lasting value. The right question is not "good or bad debt?" but: **how much does it cost, and can I pay it without upsetting the rest of my life?**
+
+<Callout type="myth" title="Common belief">
+"In high inflation debt automatically helps me because the instalment stays fixed."
+
+The real value of a fixed instalment may shrink over time, but only if your income keeps pace with inflation and you can pay every month without delay. Penalties, fees, bounced cheques and cash-flow pressure destroy that supposed advantage. Debt without a map is dangerous even in high inflation.
+</Callout>
+
+## The obligations map
+
+First, see everything. Write each row with these columns: **counterparty, balance, monthly instalment, rate or fee, due date, late penalty, collateral or guarantor.**
+
+| Type | Examples | What usually gets missed |
+|---|---|---|
+| Bank facilities | Mortgage, car loan, essential loan | Deduction date and method, late penalty |
+| Instalment purchases | Appliances, phone, credit purchase | Total cost exceeds the cash price |
+| Credit card or store credit | Used credit limit | Minimum payments stretch the debt out |
+| Cheques and promissory notes | Post-dated cheques for purchases or rent | Dates close together and insufficient balance |
+| Informal loans | From family or friends | No due date, which strains the relationship |
+| Guarantees | Guaranteeing someone else’s loan or contract | It is an obligation; record it on the map |
+
+<Callout type="warning">
+Guaranteeing is a financial obligation too. If the main party does not pay, the payment may reach you; record it on the map and ask the bank or a lawyer about the legal consequences.
+</Callout>
+
+<Think id="db-obligations">
+List all your current obligations (instalments, cheques, loans, guarantees) and write a due date beside each. What surprised you?
+<Fragment slot="answer">Usually three discoveries: 1) an obligation you had forgotten (like a guarantee or a small instalment), 2) several due dates clustered in one week, 3) total instalments higher than your first guess. These are exactly what the map exists to reveal.</Fragment>
+</Think>
+
+<Ask id="db-map" question="Which habit makes “recording debts on the map” incomplete?" options={[
+	{ text: 'Recording each loan instalment and due date', why: 'These are necessary and correct.' },
+	{ text: 'Writing down a guarantee I gave for someone else', why: 'A guarantee is an obligation and belongs on the map; recording it is not a flaw.' },
+	{ text: 'Listing only bank loans and leaving out cheques and informal loans', correct: true, why: 'Correct: cheques, informal loans and instalment purchases are obligations too and can create tight due-date clusters.' },
+]} />
+
+## The instalment-to-income ratio
+
+A simple indicator of debt health: **total monthly instalments and obligations ÷ monthly income.** A common rule of thumb says below about 20% is the comfortable zone, 20% to 35% the caution zone and above 35% the danger zone. It is a guide, not a law; for irregular income use your income floor.
+
+<Callout type="example">
+Income 30 million and total instalments 3.7 million: ratio ≈ 12.3%, the comfortable zone. If instalments were 11 million it would be 36.7%, in the danger zone. (Numbers are illustrative.)
+</Callout>
+
+<Calc kind="debtratio" />
+
+<Ask id="db-ratio" question="Income is 30 million and total instalments are 3.7 million. By this lesson's rule of thumb, what is the zone?" options={[
+	{ text: 'Comfortable zone (about 12%)', correct: true, why: 'Correct: 3.7 ÷ 30 ≈ 12.3%, below 20%.' },
+	{ text: 'Caution zone', why: 'Caution runs from about 20% to 35%; this ratio is lower.' },
+	{ text: 'Danger zone', why: 'Danger is above about 35%; this ratio is far lower.' },
+]} />
+
+## Order of priorities
+
+When you have several debts, this simple order gives the most safety:
+
+1. **Never miss a due date:** always pay at least the minimum on everything; lateness has a large hidden cost.
+2. **Heavy-consequence obligations first:** cheques, guarantees and loans with collateral.
+3. **Build a small buffer** (about one month of essential costs or the first tier of the emergency fund) so the next shock does not push you into new debt.
+4. **Concentrate extra payments on one target** (methods below).
+
+## Snowball or avalanche?
+
+Two well-known methods: **snowball** (pay off the smallest balance first, for motivation) and **avalanche** (pay off the highest rate first, for the lowest interest). Research suggests fully closing small accounts can raise motivation to continue, while mathematically avalanche is usually cheaper.
+
+<Callout type="example">
+Three illustrative debts: A 15 million at 36% a year with a 1.2 million minimum; B 6 million at 18% with a 0.5 minimum; C 40 million at 24% with a 2 million minimum. Minimums only: 26 months and ≈ 16.3 million interest. With 2 million extra each month: snowball 13 months and ≈ 9.1 million interest; avalanche 13 months and ≈ 8.7 million. (A simple simulation with monthly interest = annual rate ÷ 12; numbers are illustrative.)
+</Callout>
+
+<Figure caption="Comparing three approaches in the example above">
+<svg class="fc-svg" viewBox="0 0 340 250" role="img" aria-label="Comparing three repayment approaches"><text class="s" x="170" y="56">Minimums only · 26 months</text><rect class="b" x="20" y="64" width="300" height="30" rx="8"/><text class="v" x="170" y="85" style="font-size:14px">16.3</text><text class="s" x="170" y="118">Snowball · 13 months</text><rect class="a" x="20" y="126" width="167" height="30" rx="8"/><text class="v" x="104" y="147" style="font-size:14px">9.1</text><text class="s" x="170" y="180">Avalanche · 13 months</text><rect class="c" x="20" y="188" width="160" height="30" rx="8"/><text class="v" x="100" y="209" style="font-size:14px">8.7</text><text class="foot" x="170" y="22" style="font-size:12px">Total interest paid (million toman, illustrative)</text></svg>
+</Figure>
+
+The key result: **regular extra payments** saved about 7 to 7.6 million in interest and 13 months; the gap between snowball and avalanche was only about 0.4 million. So choose the method you will **actually keep up to the end**. If a small, high-rate debt exists, clear that one first.
+
+<Ask id="db-strategy" question="In the example above, about how large was the total-interest gap between snowball and avalanche?" options={[
+	{ text: 'More than 5 million', why: 'No; the big saving came from regular extra payments, not from choosing between the two methods.' },
+	{ text: 'About 0.4 million', correct: true, why: 'Correct: 9.1 minus 8.7. Consistency of the extra payment matters more than the method.' },
+	{ text: 'No difference at all', why: 'The gap was small but not zero; avalanche was slightly cheaper.' },
+]} />
+
+## Talk to the counterparty early
+
+If you know you cannot meet a due date, talk to the bank or seller **before the date**. Sometimes an extension or re-scheduling is possible; terms vary and you should get them in writing. Two cautions: do not take a new debt to pay an old one unless you have computed the total cost and it is lower; and include fees and penalties for changing the contract.
+
+<Callout type="warning">
+Post-dated cheques do not ask you when they fall due. Before issuing any cheque, make sure you will have the balance on that date. The legal and credit consequences of a bounced cheque are serious; ask the bank or a lawyer for details.
+</Callout>
+
+<Ask id="db-cheque" type="poll" question="How well are your cheque and instalment due dates recorded on paper or in an app?" options={[
+	{ text: 'All dates are in one table', why: 'Great; now mark the weeks where several due dates cluster.' },
+	{ text: 'I roughly remember', why: 'Memory is unreliable for clustered due dates; build a simple calendar.' },
+	{ text: 'I do not know until the last moment', why: 'This is the biggest risk; today\'s task: write every due date in one place.' },
+]} />
+
+<Spoiler block id="db-spoiler">An easy trick: set a reminder "5 days before" for each due date in your calendar; five days gives you time to top up the balance or talk to the counterparty.</Spoiler>
+
+## Common mistakes
+
+- You pay only the minimum and the debt drags on for years.
+- You take a new debt to pay an old one without computing total cost.
+- You leave late penalties and fees out of the calculation.
+- You do not record guarantees and informal loans on the map.
+- Out of fear or shame you do not talk to the counterparty and the problem grows.
+
+<Worksheet file="/worksheets/debt-en.html" title="Download the obligations map worksheet" />
+
+<Mission id="db-week1" items={[
+	'Write every debt, cheque and guarantee into one table',
+	'Put each due date in my calendar with a 5-day reminder',
+	'Calculate my instalment-to-income ratio',
+	'Mark the weeks where several due dates cluster',
+	'Choose a repayment method (snowball or avalanche)',
+	'If a due date is at risk, contact the counterparty before it',
+]} />
+
+## Quick review
+
+<Cards id="db-cards" items={[
+	{ front: 'Obligations map', back: 'Counterparty, balance, instalment, rate, due date, penalty, collateral or guarantor.' },
+	{ front: 'Instalment-to-income ratio', back: 'Monthly instalments ÷ income; under 20% comfortable, 20 to 35% caution, above 35% danger (rule of thumb).' },
+	{ front: 'Snowball', back: 'Smallest balance first; more motivation.' },
+	{ front: 'Avalanche', back: 'Highest rate first; lowest total interest.' },
+	{ front: 'First rule', back: 'Never miss a due date; always pay at least the minimums.' },
+]} />
+
+<StudioCTA lesson="debt" text="Simulate repaying three debts in the Studio" />
+
+## Sources
+
+- Gal, D. and McShane, B. B. (2012). Can Small Victories Help Win the War? Evidence from Consumer Debt Management. Journal of Marketing Research, 49(4).
+- Kettle, K. L., Trudel, R., Blanchard, S. J. and Häubl, G. (2016). Repayment Concentration and Consumer Motivation to Get Out of Debt. Journal of Consumer Research, 43(3).
+- OECD/INFE, Core Competencies Framework on Financial Literacy for Adults (2016).
+- CFPB, Your Money, Your Goals (debt management tools).
+
+Example numbers are illustrative and this lesson is not personal financial or legal advice; ask your bank or a lawyer about loan terms and the legal consequences of cheques.

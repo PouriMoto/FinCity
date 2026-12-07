@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import { PATHS, type PathId } from '../../data/curriculum';
+import { t, locOf } from '../../lib/i18n';
+interface Props { path: PathId }
+const { path } = Astro.props;
+const l = locOf(Astro.url, Astro.currentLocale);
+const lang = l === 'en' ? 'en' : 'fa';
+const docs = await getCollection('docs');
+const live = new Map(docs.filter((d) => d.id.startsWith(`${lang}/learn/${path}/`)).map((d) => [d.id.split('/').pop()!, d]));
+const items = PATHS[path].topics.map((tp, i) => {
+	const e = live.get(tp.slug);
+	return { n: i + 1, title: tp[lang], href: e ? `/${lang}/learn/${path}/${tp.slug}/` : null, member: e?.data.access === 'member', desc: e?.data.description };
+});
+const soon = lang === 'en' ? 'Coming soon' : 'به‌زودی';
+---
+<div class="fc-lessons">
+	<p class="fc-note"><span data-count>0</span> / {items.length}</p>
+	<ol>
+		{items.map((it) => (
+			<li data-href={it.href ?? undefined} data-live={it.href ? '1' : '0'}>
+				<span class="n">{it.n}</span>
+				<div class="body">
+					{it.href ? <a href={it.href}>{it.title}</a> : <span class="muted">{it.title}</span>}
+					{it.desc && <small>{it.desc}</small>}
+				</div>
+				{it.href && it.member && <em class="tag">{t(l, 'member')}</em>}
+				{!it.href && <em class="tag soon">{soon}</em>}
+				<b class="tick" aria-hidden="true">✓</b>
+			</li>
+		))}
+	</ol>
+</div>
+<script>
+	import { load } from '../../lib/fc';
+	document.querySelectorAll<HTMLElement>('.fc-lessons').forEach((root) => {
+		let done = 0;
+		root.querySelectorAll<HTMLElement>('li[data-href]').forEach((li) => {
+			if (load('lesson:' + li.dataset.href, false)) { li.classList.add('done'); done++; }
+		});
+		root.querySelector('[data-count]')!.textContent = String(done);
+	});
+</script>

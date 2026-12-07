@@ -1,0 +1,32 @@
+---
+import { labelsFor, locOf } from '../../lib/i18n';
+const l = locOf(Astro.url, Astro.currentLocale);
+---
+<section class="fc-notes" data-labels={labelsFor(l, ['notes', 'noNotes', 'remove'])}></section>
+<script>
+	function paint() {
+		const root = document.querySelector<HTMLElement>('.fc-notes')!;
+		const L = JSON.parse(root.dataset.labels!);
+		root.replaceChildren();
+		const h = document.createElement('h2'); h.textContent = L.notes; root.append(h);
+		let n = 0;
+		for (let i = 0; i < localStorage.length; i++) {
+			const k = localStorage.key(i)!;
+			if (!k.startsWith('fc:hl:')) continue;
+			const path = k.slice(6);
+			let arr: { text: string; title: string }[] = [];
+			try { arr = JSON.parse(localStorage.getItem(k)!); } catch { continue; }
+			arr.forEach((it, idx) => {
+				n++;
+				const c = document.createElement('div'); c.className = 'note';
+				const q = document.createElement('blockquote'); q.textContent = it.text;
+				const a = document.createElement('a'); a.href = path; a.textContent = it.title || path;
+				const d = document.createElement('button'); d.type = 'button'; d.className = 'fc-link'; d.textContent = L.remove;
+				d.addEventListener('click', () => { arr.splice(idx, 1); localStorage.setItem(k, JSON.stringify(arr)); if (!arr.length) localStorage.removeItem(k); paint(); });
+				c.append(q, a, d); root.append(c);
+			});
+		}
+		if (!n) { const p = document.createElement('p'); p.className = 'fc-note'; p.textContent = L.noNotes; root.append(p); }
+	}
+	paint();
+</script>

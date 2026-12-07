@@ -1,0 +1,24 @@
+---
+import { t, locOf } from '../../lib/i18n';
+interface Props { items: { front: string; back: string }[]; id?: string }
+const { items, id } = Astro.props;
+const l = locOf(Astro.url, Astro.currentLocale);
+---
+<div class="fc-cards" data-id={id}>
+	{items.map((c) => (
+		<button type="button" class="card" aria-pressed="false" title={t(l, 'flip')}>
+			<span class="face front">{c.front}</span>
+			<span class="face back">{c.back}</span>
+		</button>
+	))}
+</div>
+<script>
+	import { track } from '../../lib/fc';
+	document.addEventListener('click', (e) => {
+		const b = (e.target as HTMLElement).closest<HTMLElement>('.fc-cards .card');
+		if (!b) return;
+		const on = b.getAttribute('aria-pressed') !== 'true';
+		b.setAttribute('aria-pressed', String(on));
+		if (on) track('card_flip', { id: b.closest<HTMLElement>('.fc-cards')?.dataset.id ?? null });
+	});
+</script>

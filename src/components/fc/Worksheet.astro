@@ -1,0 +1,14 @@
+---
+import { t, locOf } from '../../lib/i18n';
+interface Props { file: string; title?: string }
+const { file, title } = Astro.props;
+const l = locOf(Astro.url, Astro.currentLocale);
+---
+<p class="fc-worksheet"><a class="fc-btn ghost" href={file} target="_blank" rel="noopener" data-ws={file}>📄 {title ?? t(l, 'worksheet')}</a></p>
+<script>
+	import { track } from '../../lib/fc';
+	document.addEventListener('click', (e) => {
+		const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-ws]');
+		if (a) track('worksheet_download', { file: a.dataset.ws });
+	});
+</script>

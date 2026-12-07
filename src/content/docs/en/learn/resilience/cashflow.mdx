@@ -1,0 +1,185 @@
+---
+title: Cash flow, where does your money actually go?
+description: "Turn income and spending into a monthly map: savings rate, periodic costs and a 30-day tracking routine."
+path: resilience
+engineLink: cashflow
+concepts: [cash-flow, savings-rate, sinking-fund, baseline-income]
+sidebar:
+  order: 2
+---
+
+import Callout from '@fc/Callout.astro';
+import Say from '@fc/Say.astro';
+import Figure from '@fc/Figure.astro';
+import Spoiler from '@fc/Spoiler.astro';
+import Ask from '@fc/Ask.astro';
+import Think from '@fc/Think.astro';
+import Mission from '@fc/Mission.astro';
+import StudioCTA from '@fc/StudioCTA.astro';
+import Calc from '@fc/Calc.astro';
+import Cards from '@fc/Cards.astro';
+import Worksheet from '@fc/Worksheet.astro';
+import Pic from '@fc/Pic.astro';
+
+<Pic name="lessons/cashflow-cover" alt="A river of money splitting into channels" w={1280} h={560} class="cover" optional />
+
+The decision for this lesson: **by the end of this week, see your last three months of money on one simple map.** Budgeting, saving and even debt management all rest on one thing: knowing when and from where money comes in, and when and where it goes out.
+
+<Say who="teacher">At month end you ask "where did my money go?". Only a map can answer that, not a guess.</Say>
+<Say who="student">I roughly know what I spend. I just always run short at the end of the month.</Say>
+
+<Ask id="cf-estimate" type="poll" question="If someone asked right now how much exactly you spent last month, how sure would you be?" options={[
+	{ text: 'Pretty exact', why: 'Great. Test that precision with a 30-day log; details usually slip through.' },
+	{ text: 'Roughly, with some error', why: 'The most common case. The error usually hides in small spends and yearly costs.' },
+	{ text: 'I am only guessing', why: 'No problem; this lesson starts exactly there.' },
+	{ text: 'I would rather not be asked', why: 'Many people feel this. Seeing the numbers is hard at first and calming afterwards.' },
+]} />
+
+## Why cash flow first?
+
+Cash flow is money coming in over a period minus money going out. It has two dimensions: **amount** (how much) and **timing** (when). Many money problems come not from low total income but from badly timed outflows: instalments that land back to back, or a yearly cost that arrives in a low-income month.
+
+<Callout type="myth" title="Common belief">
+"My problem is low income; once I earn more everything will be fine."
+
+More income certainly helps, but if spending habits stay the same, spending tends to rise with income and the month still ends at zero. First find out whether the problem is **shortage** or **leaks and timing**. The fixes differ.
+</Callout>
+
+## The map of one month: three outflows and a remainder
+
+<Figure caption="One month of cash flow: income enters at the top and splits into three outflows">
+<svg class="fc-svg" viewBox="0 0 340 296" role="img" aria-label="One month of cash flow"><rect class="a" x="12" y="40.0" width="52" height="200.0" rx="6"/><text class="v" x="38" y="146.0" style="font-size:15px">30</text><text class="s" x="38" y="262">Income</text><rect class="b" x="78" y="40.0" width="52" height="93.3" rx="6"/><text class="v" x="104" y="92.7" style="font-size:15px">14</text><text class="s" x="104" y="262">Fixed</text><rect class="b" x="144" y="133.3" width="52" height="60.0" rx="6"/><text class="v" x="170" y="169.3" style="font-size:15px">9</text><text class="s" x="170" y="262">Variable</text><rect class="b" x="210" y="193.3" width="52" height="20.0" rx="6"/><text class="s" x="236" y="187.3">3</text><text class="s" x="236" y="262">Periodic</text><rect class="c" x="276" y="213.3" width="52" height="26.7" rx="6"/><text class="v" x="302" y="232.7" style="font-size:15px">4</text><text class="s" x="302" y="262">Left</text><line x1="6" y1="240" x2="334" y2="240" stroke="currentColor" opacity=".3"/><text class="foot" x="170" y="288">Numbers: million toman (illustrative)</text></svg>
+</Figure>
+
+Group your costs in three:
+
+| Group | Examples | How controllable? |
+|---|---|---|
+| Fixed | Rent or housing instalment, loan instalments, internet, monthly insurance | Low and slow; changes with a big decision |
+| Variable | Food, transport, leisure, clothes | High; adjust every month |
+| Periodic | Nowruz, school, car insurance, fees, yearly repairs | Predictable; you only need to spread them |
+
+<Callout type="formula" title="Two core formulas">
+Remainder = income − (fixed + variable + periodic)
+
+Savings rate = remainder ÷ income
+</Callout>
+
+<Callout type="example">
+Income 30 million; fixed 14, variable 9, periodic 3 million. Remainder = 30 − 26 = 4 million and savings rate ≈ 13.3%. (Numbers are illustrative.)
+</Callout>
+
+Try it yourself:
+
+<Calc kind="rate" />
+
+## Irregular income: plan on the floor
+
+If you freelance, work on commission or have seasonal income, the plain average of all months misleads because good months hide bad ones. A practical fix: compute your **income floor**, the average of the three lowest months out of the last six. Tie fixed and essential costs to that floor and treat anything above it as "high months".
+
+<Callout type="example">
+Income over six months: 18, 32, 25, 12, 40, 30 million. The three lowest are 12, 18 and 25; their average ≈ 18.3 million. Do not count anything above that as certain. (Numbers are illustrative.)
+</Callout>
+
+<Ask id="cf-baseline" question="Income over six months: 18, 32, 25, 12, 40, 30 million. Roughly what is the planning floor (average of the three lowest months)?" options={[
+	{ text: 'About 26 million (average of all)', why: 'The overall average is optimistic; it dissolves bad months into good ones.' },
+	{ text: 'About 18.3 million', correct: true, why: 'Correct: the average of 12, 18 and 25. Cautious but not extreme.' },
+	{ text: '40 million (best month)', why: 'The best month is the exception and should not anchor monthly commitments.' },
+	{ text: '12 million (worst month)', why: 'A single month is too pessimistic; the three-lowest average is more balanced.' },
+]} />
+
+## Periodic costs: one twelfth a month
+
+Periodic costs are predictable but badly timed: Nowruz, the start of the school year, car insurance, fees and inspections, yearly home repairs, occasions and gifts. If you do not see them, they look like "emergencies" when they arrive and swallow your emergency fund. The fix is simple: write the yearly total and divide by 12.
+
+<Callout type="example">
+Next year's periodic costs total 36 million; you set aside 3 million every month and pay each cost from this "periodic account" when it arrives. (Numbers are illustrative.)
+</Callout>
+
+<Calc kind="sinking" />
+
+<Think id="cf-annual">
+List your periodic costs for the next 12 months and write the month and rough amount next to each.
+<Fragment slot="answer">These usually get missed: car insurance and fees, the start of the school year and supplies, Nowruz (shopping, travel, gifts), appliance repairs, occasions and gifts, yearly subscription renewals. Once the list is ready, its total divided by 12 is your monthly number.</Fragment>
+</Think>
+
+<Callout type="warning">
+Do not count periodic money as "savings". It is already spent, just not yet due. Real savings is what remains after you set it aside.
+</Callout>
+
+See how easily the account gets misread: <Spoiler id="cf-spoiler">if you do not separate periodic costs, your "remainder" looks bigger than reality in months without them.</Spoiler>
+
+<Ask id="cf-periodic" question="Which item is a periodic cost?" options={[
+	{ text: 'Monthly rent', why: 'It arrives every month at a fixed amount: a fixed cost.' },
+	{ text: 'Yearly comprehensive car insurance', correct: true, why: 'Correct: it comes once a year in a large amount; spread it monthly.' },
+	{ text: 'Daily bread and fruit', why: 'The amount varies every week: a variable cost.' },
+]} />
+
+## A 30-day log: three methods, one rule
+
+You do not need complex tools to see the real map. You have three simple ways:
+
+1. **Bank statement or banking app:** for everything paid by card; categorise at the end of the week.
+2. **Quick note on your phone:** after each cash purchase, write amount and category in one line.
+3. **Envelope or cash wallet:** for cash-based variable categories; when the envelope is empty, that category is done for the month.
+
+Shared rule: **log the same day (2 minutes), review weekly (10 minutes).** Keep eight categories: housing, food, transport, health, children and family, leisure and occasions, subscriptions and communication, other (under 10% of the total).
+
+<Ask id="cf-habit" type="poll" question="Which logging method is more practical for you?" options={[
+	{ text: 'Bank statement and app', why: 'Suits someone who mostly pays by card; low effort and accurate.' },
+	{ text: 'Quick phone note', why: 'Great for cash spending; needs a daily habit.' },
+	{ text: 'Envelope or cash wallet', why: 'Visual and limiting; only for cash categories.' },
+]} />
+
+<Think id="cf-top3">
+Guess your three biggest spending categories and write them down. Then check against your bank statement.
+<Fragment slot="answer">There is often a gap between guess and reality, and that gap is your first discovery. If you guessed all three right, the next step is to see which of them are variable and where you have a lever.</Fragment>
+</Think>
+
+<Ask id="cf-leak" question="30-day log: housing 12, food 7, transport 5, leisure 2, subscriptions 0.8 million. For a faster effect, where do you start?" options={[
+	{ text: 'Cancel subscriptions (0.8)', why: 'A fine move but small; the bigger effect is elsewhere.' },
+	{ text: 'Review food (7) with shopping planning', correct: true, why: 'Correct: large and variable; high impact and adjustable every month.' },
+	{ text: 'Change housing (12) this month', why: 'The biggest, but changing it is a big, slow decision; not the first move for a quick effect.' },
+]} />
+
+## Common mistakes
+
+- You log only big purchases and ignore small ones; the small ones sometimes add up to more than one big purchase.
+- You forget periodic costs, and when they arrive they become "emergencies".
+- You count an instalment as "saving"; an instalment is paying off debt, not building cash.
+- You make "other" a big category; if it exceeds 10%, your categories are not working.
+- You compare one month with another without considering occasions and holidays.
+
+<Calc kind="inflation" />
+
+<Worksheet file="/worksheets/cashflow-en.html" title="Download the 30-day tracking worksheet" />
+
+<Mission id="cf-week1" items={[
+	'Open my bank statement for the last three months',
+	'Sort my spending into eight categories',
+	'Write down my monthly income or income floor',
+	'List my periodic costs for the next 12 months',
+	'Calculate last month savings rate',
+	'Put a fixed 10-minute weekly review slot in my calendar',
+]} />
+
+## Quick review
+
+<Cards id="cf-cards" items={[
+	{ front: 'Cash flow', back: 'Inflow minus outflow over a period; both amount and timing matter.' },
+	{ front: 'Income floor', back: 'Average of the three lowest of the last six months; the base for fixed commitments.' },
+	{ front: 'Periodic cost', back: 'Yearly total divided by 12; set aside monthly so you are not surprised.' },
+	{ front: 'Savings rate', back: 'Remainder divided by income; your monthly health indicator.' },
+	{ front: 'Leak', back: 'Small unnamed outflows that add up; a log makes them visible.' },
+]} />
+
+<StudioCTA lesson="cashflow" text="Simulate a month of cash flow in the Studio" />
+
+## Sources
+
+- OECD/INFE, Core Competencies Framework on Financial Literacy for Adults (2016).
+- Lusardi, A. and Mitchell, O. (2014). The Economic Importance of Financial Literacy. Journal of Economic Literature, 52(1).
+- Thaler, R. (1999). Mental Accounting Matters. Journal of Behavioral Decision Making, 12(3).
+- CFPB, Your Money, Your Goals (budgeting and cash-flow toolkit).
+
+Example numbers are illustrative and this lesson is not personal financial advice; replace amounts with your own situation.

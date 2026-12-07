@@ -1,0 +1,65 @@
+---
+import { locOf, labelsFor } from '../../lib/i18n';
+const l = locOf(Astro.url, Astro.currentLocale);
+const labels = labelsFor(l, ['lessonsDone', 'missionsDone', 'quizCorrect', 'answered', 'loginForSave', 'empty', 'register', 'login', 'email', 'password', 'name', 'haveAccount', 'noAccount', 'errCred', 'errExists', 'errNet', 'offline', 'hello']);
+---
+<section class="fc-results" data-labels={labels}></section>
+<script>
+	import { fetchResults, getAuth, type ServerResult } from '../../lib/auth';
+	import { openAuth } from '../../lib/authui';
+
+	function local(): ServerResult[] {
+		const out: ServerResult[] = [];
+		for (let i = 0; i < localStorage.length; i++) {
+			const k = localStorage.key(i)!;
+			const m = k.match(/^fc:(ask|mission|lesson):(.+)$/);
+			if (!m) continue;
+			try {
+				const v = JSON.parse(localStorage.getItem(k)!);
+				const data = m[1] === 'ask' ? { choice: v } : m[1] === 'mission' ? { pct: Math.round((v.filter(Boolean).length / v.length) * 100) } : { done: true };
+				out.push({ kind: m[1], ref: m[2], data, updated: '' });
+			} catch { /* skip bad key */ }
+		}
+		return out;
+	}
+
+	async function paint() {
+		const root = document.querySelector<HTMLElement>('.fc-results')!;
+		const L = JSON.parse(root.dataset.labels!);
+		const auth = getAuth();
+		const rows = (auth ? await fetchResults() : null) ?? local();
+		const lessons = rows.filter((r) => r.kind === 'lesson');
+		const missions = rows.filter((r) => r.kind === 'mission');
+		const asks = rows.filter((r) => r.kind === 'ask');
+		const stats: [string, number][] = [
+			[L.lessonsDone, lessons.length],
+			[L.missionsDone, missions.filter((r) => r.data?.pct === 100).length],
+			[L.answered, asks.length],
+			[L.quizCorrect, asks.filter((r) => r.data?.correct === true).length],
+		];
+		root.replaceChildren();
+		const el = (tag: string, cls = '', text = '') => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+		if (auth) root.append(el('p', 'hello', `${L.hello} ${auth.user.name || auth.user.email}`));
+		const grid = el('div', 'stats');
+		stats.forEach(([label, n]) => { const c = el('div', 'stat'); c.append(el('b', '', String(n)), el('span', '', label)); grid.append(c); });
+		root.append(grid);
+		if (!rows.length) root.append(el('p', 'empty', L.empty));
+		if (missions.length) {
+			const ul = el('ul', 'mlist');
+			missions.forEach((r) => {
+				const li = el('li'); li.append(el('span', '', r.ref));
+				const bar = el('div', 'bar'); const i = el('i'); i.style.width = (r.data?.pct ?? 0) + '%'; bar.append(i); li.append(bar);
+				ul.append(li);
+			});
+			root.append(ul);
+		}
+		if (!auth) {
+			root.append(el('p', 'fc-note', L.loginForSave));
+			const b = el('button', 'fc-btn', L.register) as HTMLButtonElement; b.type = 'button';
+			b.addEventListener('click', () => openAuth(L, 'register'));
+			root.append(b);
+		}
+	}
+	paint();
+	window.addEventListener('fc:auth', paint);
+</script>

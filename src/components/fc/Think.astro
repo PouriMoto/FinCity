@@ -1,0 +1,38 @@
+---
+import { t, locOf } from '../../lib/i18n';
+interface Props { id: string }
+const { id } = Astro.props;
+const l = locOf(Astro.url, Astro.currentLocale);
+---
+<section class="fc-think" data-id={id}>
+	<div class="prompt"><slot /></div>
+	<textarea placeholder={t(l, 'yourThought')} aria-label={t(l, 'yourThought')}></textarea>
+	<div class="row">
+		<button type="button" class="fc-btn" data-reveal>{t(l, 'reveal')}</button>
+		<span class="fc-note" data-note hidden>{t(l, 'saved')}</span>
+	</div>
+	<div class="ans" hidden><slot name="answer" /></div>
+</section>
+<script>
+	import { track, load, save } from '../../lib/fc';
+	type S = { text: string; revealed: boolean };
+	document.querySelectorAll<HTMLElement>('.fc-think').forEach((root) => {
+		const id = root.dataset.id!;
+		const ta = root.querySelector('textarea')!;
+		const ans = root.querySelector<HTMLElement>('.ans')!;
+		const note = root.querySelector<HTMLElement>('[data-note]')!;
+		const s = load<S>('think:' + id, { text: '', revealed: false });
+		ta.value = s.text;
+		if (s.revealed) ans.hidden = false;
+		let timer: number | undefined;
+		ta.addEventListener('input', () => {
+			s.text = ta.value;
+			window.clearTimeout(timer);
+			timer = window.setTimeout(() => { save('think:' + id, s); note.hidden = false; }, 500);
+		});
+		root.querySelector('[data-reveal]')!.addEventListener('click', () => {
+			s.revealed = true; save('think:' + id, s); ans.hidden = false;
+			track('think_submit', { id, len: s.text.length }); // text itself never leaves the device
+		});
+	});
+</script>

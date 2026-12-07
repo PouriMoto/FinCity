@@ -1,0 +1,26 @@
+---
+import { t, locOf } from '../../lib/i18n';
+interface Props { block?: boolean; id?: string }
+const { block = false, id } = Astro.props;
+const Tag = block ? 'div' : 'span';
+const hint = t(locOf(Astro.url, Astro.currentLocale), 'tapReveal');
+---
+<Tag class="fc-spoiler" role="button" tabindex="0" aria-expanded="false" aria-label={hint} data-id={id}><slot /></Tag>
+<script>
+	import { track } from '../../lib/fc';
+	function open(el: HTMLElement) {
+		if (el.getAttribute('aria-expanded') === 'true') return;
+		el.setAttribute('aria-expanded', 'true');
+		el.removeAttribute('aria-label');
+		track('spoiler_open', { id: el.dataset.id ?? null });
+	}
+	document.addEventListener('click', (e) => {
+		const el = (e.target as HTMLElement).closest<HTMLElement>('.fc-spoiler');
+		if (el) open(el);
+	});
+	document.addEventListener('keydown', (e) => {
+		if (e.key !== 'Enter' && e.key !== ' ') return;
+		const el = (e.target as HTMLElement).closest<HTMLElement>('.fc-spoiler');
+		if (el) { e.preventDefault(); open(el); }
+	});
+</script>

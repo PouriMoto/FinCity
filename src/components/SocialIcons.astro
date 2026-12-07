@@ -1,0 +1,39 @@
+---
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+import { locOf, labelsFor } from '../lib/i18n';
+const l = locOf(Astro.url, Astro.currentLocale);
+const labels = labelsFor(l, ['login', 'register', 'logout', 'email', 'password', 'name', 'haveAccount', 'noAccount', 'errCred', 'errExists', 'errNet', 'offline', 'myResults', 'hello']);
+---
+<Default {...Astro.props} />
+<span class="fc-acct" data-labels={labels} data-base={l === 'en' ? '/en' : '/fa'}></span>
+<script>
+	import { getAuth, logout } from '../lib/auth';
+	import { openAuth } from '../lib/authui';
+	function paint() {
+		const a = getAuth();
+		document.querySelectorAll<HTMLElement>('.fc-acct').forEach((el) => {
+			const L = JSON.parse(el.dataset.labels!);
+			el.replaceChildren();
+			const mk = (tag: string, text: string, cls: string, attrs: Record<string, string> = {}) => {
+				const n = document.createElement(tag); n.textContent = text; n.className = cls;
+				Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); el.append(n); return n;
+			};
+			if (a) {
+				mk('a', a.user.name || L.myResults, 'fc-btn ghost sm', { href: `${el.dataset.base}/me/` });
+				mk('button', L.logout, 'fc-btn ghost sm', { type: 'button', 'data-act': 'logout' });
+			} else {
+				mk('button', L.login, 'fc-btn ghost sm', { type: 'button', 'data-act': 'login' });
+				mk('button', L.register, 'fc-btn sm', { type: 'button', 'data-act': 'register' });
+			}
+		});
+	}
+	paint();
+	window.addEventListener('fc:auth', paint);
+	document.addEventListener('click', (e) => {
+		const b = (e.target as HTMLElement).closest<HTMLElement>('.fc-acct [data-act]');
+		if (!b) return;
+		const L = JSON.parse(b.closest<HTMLElement>('.fc-acct')!.dataset.labels!);
+		if (b.dataset.act === 'logout') logout();
+		else openAuth(L, b.dataset.act as 'login' | 'register');
+	});
+</script>

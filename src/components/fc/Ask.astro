@@ -1,0 +1,78 @@
+---
+import { t, locOf } from '../../lib/i18n';
+interface Opt { text: string; correct?: boolean; why?: string }
+interface Props { id: string; question: string; options: Opt[]; type?: 'quiz' | 'poll' }
+const { id, question, options, type = 'quiz' } = Astro.props;
+const l = locOf(Astro.url, Astro.currentLocale);
+const labels = { correct: t(l, 'correct'), wrong: t(l, 'wrong'), others: t(l, 'others'), votes: t(l, 'votes') };
+---
+<section class="fc-ask" data-id={id} data-type={type} data-labels={JSON.stringify(labels)}
+	data-correct={options.findIndex((o) => o.correct)}>
+	<p class="q">{question}</p>
+	<ol>
+		{options.map((o, i) => (
+			<li>
+				<button type="button" class="fc-opt" data-i={i} data-why={o.why ?? ''}>
+					<span class="bar"></span><span class="txt">{o.text}</span><span class="pct"></span>
+				</button>
+			</li>
+		))}
+	</ol>
+	<div class="fb" hidden aria-live="polite"><strong></strong><span></span></div>
+	<p class="meta" hidden></p>
+</section>
+<script>
+	import { askStats, postChoice, track, load, save, recordResult, MIN_VOTES } from '../../lib/fc';
+
+	async function showStats(root: HTMLElement, id: string, L: Record<string, string>) {
+		const s = await askStats(id);
+		const meta = root.querySelector<HTMLElement>('.meta')!;
+		if (!s || s.n < MIN_VOTES) return; // not enough votes: show nothing rather than fake numbers
+		root.querySelectorAll<HTMLElement>('.fc-opt').forEach((b, i) => {
+			const pct = Math.round(((s.counts[i] ?? 0) / s.n) * 100);
+			b.querySelector<HTMLElement>('.bar')!.style.width = pct + '%';
+			b.querySelector<HTMLElement>('.pct')!.textContent = pct + '%';
+		});
+		meta.textContent = `${L.others} · ${s.n} ${L.votes}`;
+		meta.hidden = false;
+	}
+
+	function reveal(root: HTMLElement, choice: number, fresh: boolean) {
+		const L = JSON.parse(root.dataset.labels!);
+		const quiz = root.dataset.type === 'quiz';
+		const right = Number(root.dataset.correct);
+		const btns = [...root.querySelectorAll<HTMLButtonElement>('.fc-opt')];
+		btns.forEach((b, i) => {
+			b.disabled = true;
+			if (quiz && i === right) b.dataset.state = 'right';
+			else if (i === choice) b.dataset.state = quiz ? 'wrong' : 'chosen';
+		});
+		if (!quiz && btns[choice]) btns[choice].dataset.state = 'chosen';
+		const fb = root.querySelector<HTMLElement>('.fb')!;
+		const why = btns[choice]?.dataset.why || (quiz ? btns[right]?.dataset.why : '') || '';
+		fb.querySelector('strong')!.textContent = quiz ? (choice === right ? L.correct : L.wrong) : '';
+		fb.querySelector('span')!.textContent = why;
+		fb.hidden = !(quiz || why);
+		return fresh;
+	}
+
+	document.querySelectorAll<HTMLElement>('.fc-ask').forEach((root) => {
+		const id = root.dataset.id!;
+		const L = JSON.parse(root.dataset.labels!);
+		const saved = load<number | null>('ask:' + id, null);
+		if (saved !== null) { reveal(root, saved, false); showStats(root, id, L); }
+		root.addEventListener('click', async (e) => {
+			const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.fc-opt');
+			if (!b || b.disabled) return;
+			const choice = Number(b.dataset.i);
+			save('ask:' + id, choice);
+			reveal(root, choice, true);
+			const right = Number(root.dataset.correct);
+			const correct = root.dataset.type === 'quiz' ? choice === right : null;
+			track('ask_answer', { id, choice, correct });
+			recordResult('ask', id, { choice, correct });
+			await postChoice(id, choice);
+			showStats(root, id, L);
+		});
+	});
+</script>

@@ -1,0 +1,39 @@
+---
+import { t, locOf } from '../../lib/i18n';
+interface Props { id: string; items: string[]; title?: string }
+const { id, items, title } = Astro.props;
+const l = locOf(Astro.url, Astro.currentLocale);
+---
+<section class="fc-mission" data-id={id}>
+	<h4>{title ?? t(l, 'mission')}</h4>
+	<ul>
+		{items.map((it, i) => (
+			<li><label><input type="checkbox" data-i={i} /><span>{it}</span></label></li>
+		))}
+	</ul>
+	<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+</section>
+<script>
+	import { track, load, save, recordResult } from '../../lib/fc';
+	document.querySelectorAll<HTMLElement>('.fc-mission').forEach((root) => {
+		const id = root.dataset.id!;
+		const boxes = [...root.querySelectorAll<HTMLInputElement>('input')];
+		const bar = root.querySelector<HTMLElement>('.prog i')!;
+		const prog = root.querySelector<HTMLElement>('.prog')!;
+		const state = load<boolean[]>('mission:' + id, boxes.map(() => false));
+		const paint = () => {
+			boxes.forEach((b, i) => { b.checked = !!state[i]; b.closest('li')!.dataset.done = String(!!state[i]); });
+			const pct = Math.round((state.filter(Boolean).length / boxes.length) * 100);
+			bar.style.width = pct + '%'; prog.setAttribute('aria-valuenow', String(pct));
+		};
+		paint();
+		root.addEventListener('change', (e) => {
+			const b = e.target as HTMLInputElement;
+			const i = Number(b.dataset.i);
+			state[i] = b.checked; save('mission:' + id, state); paint();
+			track('mission_check', { id, i, done: b.checked });
+			recordResult('mission', id, { pct: Math.round((state.filter(Boolean).length / boxes.length) * 100), state });
+			if (state.every(Boolean)) track('mission_complete', { id });
+		});
+	});
+</script>

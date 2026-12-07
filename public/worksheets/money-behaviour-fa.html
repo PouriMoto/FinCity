@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ویزارد شناخت رفتار و نگرش مالی</title>
+<style>
+  :root{
+    --turq:#14b8a6; --turq-dark:#0f766e; --turq-deep:#115e59;
+    --turq-soft:#ccfbf1; --turq-mist:#f0fdfa; --turq-glow:rgba(20,184,166,.22);
+    --ink:#0d2436; --danger:#e74c3c; --line:#d4e6e3; --muted:#5a6b72;
+    --bg:#f5fbfa; --card:#fff;
+    --shadow:0 4px 16px rgba(15,118,110,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font:16px/1.8 Vazirmatn,Tahoma,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  body{min-height:100vh;display:flex;flex-direction:column;
+    background:
+      radial-gradient(900px 500px at 100% -10%, var(--turq-mist), transparent 60%),
+      radial-gradient(700px 400px at -10% 110%, #eafaf7, transparent 55%),
+      var(--bg);
+    background-attachment:fixed}
+
+  /* هدر */
+  .wizard-header{position:sticky;top:0;z-index:10;
+    background:rgba(255,255,255,.88);backdrop-filter:blur(10px) saturate(1.2);
+    border-bottom:1px solid var(--line);padding:.7rem 1rem;
+    display:flex;flex-direction:column;gap:.45rem}
+  .header-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;
+    max-width:56rem;margin:0 auto;width:100%}
+  .brand{font-weight:700;color:var(--turq-dark);font-size:.95rem;
+    display:flex;align-items:center;gap:.4rem}
+  .brand::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;
+    background:var(--turq);box-shadow:0 0 0 3px var(--turq-glow)}
+  .step-label{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .progress-track{height:6px;background:#e3f2ef;border-radius:999px;overflow:hidden;
+    max-width:56rem;margin:0 auto;width:100%}
+  .progress-fill{height:100%;width:16%;border-radius:999px;
+    background:linear-gradient(90deg,var(--turq) 0%,var(--turq-dark) 100%);
+    transition:width .45s cubic-bezier(.4,0,.2,1);box-shadow:0 0 12px var(--turq-glow)}
+
+  /* بدنه */
+  .wizard-body{flex:1;display:flex;align-items:flex-start;justify-content:center;
+    padding:1.5rem 1rem 6rem;max-width:56rem;margin:0 auto;width:100%}
+  .step{display:none;width:100%;animation:fadeUp .35s ease}
+  .step.active{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:1.3rem 1.4rem;box-shadow:var(--shadow)}
+  .card + .card{margin-top:1rem}
+  h1{font-size:1.45rem;margin:.2rem 0 .5rem;color:var(--ink)}
+  h2{font-size:1.2rem;margin:.2rem 0 .8rem;color:var(--ink)}
+  h2::after{content:"";display:block;width:2.4rem;height:3px;border-radius:99px;
+    background:var(--turq);margin-top:.4rem;opacity:.7}
+  h3{font-size:1rem;margin:.8rem 0 .4rem}
+  p.lead{color:var(--muted);margin:.2rem 0 .8rem}
+  .hint{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+
+  /* دکمه‌ها */
+  .btn{font:inherit;font-weight:600;padding:.6rem 1.2rem;border-radius:10px;
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    cursor:pointer;transition:.18s;user-select:none}
+  .btn:hover:not([disabled]){transform:translateY(-1px);border-color:var(--turq)}
+  .btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--turq-glow)}
+  .btn.primary{background:linear-gradient(135deg,var(--turq-dark) 0%,var(--turq-deep) 100%);
+    color:#fff;border-color:transparent;box-shadow:0 6px 16px var(--turq-glow)}
+  .btn.primary:hover:not([disabled]){
+    background:linear-gradient(135deg,var(--turq-deep) 0%,#0a4a45 100%);
+    box-shadow:0 8px 22px var(--turq-glow);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--muted);font-weight:400}
+  .btn.ghost:hover:not([disabled]){color:var(--turq-dark);background:var(--turq-mist)}
+  .btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+
+  /* ناوبری */
+  .wizard-footer{position:fixed;bottom:0;left:0;right:0;z-index:10;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);padding:.7rem 1rem}
+  .footer-inner{max-width:56rem;margin:0 auto;width:100%;
+    display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+
+  /* مقیاس */
+  .scale-item{padding:.9rem 0;border-bottom:1px dashed var(--line)}
+  .scale-item:last-child{border-bottom:none}
+  .scale-q{margin:0 0 .5rem;font-size:.95rem}
+  .scale-options{display:flex;gap:.4rem;flex-wrap:wrap}
+  .scale-options label{flex:1;min-width:2.4rem;cursor:pointer}
+  .scale-options input{display:none}
+  .scale-options span{display:block;text-align:center;padding:.45rem 0;
+    border:1.5px solid var(--line);border-radius:10px;font-weight:600;
+    color:var(--muted);transition:.15s;user-select:none;background:#fff}
+  .scale-options label:hover span{border-color:var(--turq);color:var(--turq-dark)}
+  .scale-options input:checked + span{
+    background:var(--turq);color:#fff;border-color:var(--turq);
+    box-shadow:0 4px 12px var(--turq-glow);transform:scale(1.04)}
+  .scale-options input:focus-visible + span{box-shadow:0 0 0 3px var(--turq-glow)}
+  .scale-status{display:flex;justify-content:space-between;align-items:center;
+    margin-top:.8rem;font-size:.88rem;color:var(--muted)}
+  .scale-status strong{color:var(--turq-dark);font-variant-numeric:tabular-nums}
+
+  /* نتیجه */
+  .result-hero{text-align:center;padding:1rem 0}
+  .result-hero .big{font-size:3.4rem;font-weight:800;line-height:1;margin:.2rem 0;
+    color:var(--turq-dark);font-variant-numeric:tabular-nums}
+  .result-hero .zone{display:inline-block;padding:.3rem .9rem;border-radius:999px;
+    font-size:.9rem;font-weight:700;margin-top:.4rem}
+  .zone.green{background:var(--turq-soft);color:var(--turq-dark)}
+  .zone.orange{background:#fdf0dc;color:#9a6210}
+  .zone.red{background:#fbe5e2;color:#a1251b}
+
+  /* سوگیری */
+  .bias-card{border:1.5px solid var(--line);border-radius:12px;
+    padding:.9rem 1rem;margin-block:.6rem;transition:.18s;background:#fff}
+  .bias-card:hover{border-color:var(--turq);box-shadow:0 4px 12px var(--turq-glow)}
+  .bias-card.selected{border-color:var(--turq);background:var(--turq-mist);
+    box-shadow:0 4px 12px var(--turq-glow)}
+  .bias-card.disabled{opacity:.45;pointer-events:none}
+  .bias-card label.main{display:flex;gap:.7rem;cursor:pointer;align-items:flex-start}
+  .bias-card input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:var(--turq);
+    margin-top:.25rem;flex-shrink:0;cursor:pointer}
+  .bias-card strong{display:block;color:var(--ink)}
+  .bias-card .desc{font-size:.88rem;color:var(--muted);margin:.2rem 0 0}
+  .coping{margin-top:.8rem;padding-top:.7rem;border-top:1px dashed var(--line);display:none}
+  .bias-card.selected .coping{display:block}
+  .coping label{font-size:.85rem;color:var(--muted);display:block;margin-bottom:.3rem}
+  .coping input{width:100%;padding:.5rem .7rem;border:1px solid var(--line);
+    border-radius:8px;font:inherit;background:#fff}
+  .coping input:focus{outline:none;border-color:var(--turq);box-shadow:0 0 0 3px var(--turq-glow)}
+
+  /* عادت */
+  .habit-grid{display:grid;grid-template-columns:1fr;gap:.6rem;margin-block:.6rem}
+  @media(min-width:640px){.habit-grid{grid-template-columns:1fr 1fr}}
+  .habit-card{border:1.5px solid var(--line);border-radius:12px;padding:.8rem 1rem;
+    cursor:pointer;transition:.18s;display:flex;gap:.6rem;align-items:flex-start;background:#fff}
+  .habit-card:hover{border-color:var(--turq);box-shadow:0 4px 12px var(--turq-glow)}
+  .habit-card.selected{border-color:var(--turq);background:var(--turq-mist);
+    box-shadow:0 4px 12px var(--turq-glow)}
+  .habit-card input[type=radio]{accent-color:var(--turq);margin-top:.35rem;
+    width:1.1rem;height:1.1rem;flex-shrink:0;cursor:pointer}
+  .habit-card strong{display:block;font-size:.93rem}
+  .habit-card .desc{font-size:.82rem;color:var(--muted);margin:.15rem 0 0}
+  .custom-habit{margin-top:.6rem;display:none}
+  .custom-habit.show{display:block}
+  .custom-habit input{width:100%;padding:.55rem .7rem;border:1px solid var(--line);
+    border-radius:10px;font:inherit;background:#fff}
+  .custom-habit input:focus{outline:none;border-color:var(--turq);box-shadow:0 0 0 3px var(--turq-glow)}
+  .reflection{margin-top:1rem}
+  .reflection textarea{width:100%;min-height:3rem;padding:.5rem .7rem;
+    border:1px solid var(--line);border-radius:10px;font:inherit;resize:vertical;background:#fff}
+  .reflection textarea:focus{outline:none;border-color:var(--turq);box-shadow:0 0 0 3px var(--turq-glow)}
+
+  /* رادار */
+  .radar-wrap{background:var(--turq-mist);border:1px solid var(--line);
+    border-radius:16px;padding:1rem;margin-block:1rem;text-align:center}
+  .radar-svg{width:100%;max-width:380px;height:auto;display:block;margin:0 auto}
+  .radar-emoji{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+  .radar-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;justify-content:center;
+    margin-top:.8rem;font-size:.85rem;color:var(--muted)}
+  .legend-row{display:inline-flex;align-items:center;gap:.4rem}
+  .legend-line{display:inline-block;width:1.4rem;height:0;
+    border-top-width:2px;border-top-style:solid}
+  .legend-line.solid{border-top-color:var(--turq-dark)}
+  .legend-line.dashed{border-top-color:#6b7280;border-top-style:dashed}
+
+  /* خلاصه */
+  .summary-grid{display:grid;grid-template-columns:1fr;gap:.8rem;margin-block:1rem}
+  @media(min-width:640px){.summary-grid{grid-template-columns:1fr 1fr}}
+  .summary-block{background:var(--turq-mist);border:1px solid var(--line);
+    border-radius:12px;padding:.85rem 1rem}
+  .summary-block h3{margin:.1rem 0 .5rem;font-size:.92rem;color:var(--turq-dark);
+    display:flex;align-items:center;gap:.4rem}
+  .summary-block h3::before{content:"";display:inline-block;width:.5rem;height:.5rem;
+    border-radius:50%;background:var(--turq)}
+  .summary-block p{margin:.2rem 0;font-size:.9rem}
+  .summary-block strong{font-weight:700;color:var(--turq-dark);font-variant-numeric:tabular-nums}
+
+  /* AI */
+  .ai-section{margin-top:1.5rem;padding:1rem;background:#fff;
+    border:1px solid var(--line);border-radius:12px}
+  .ai-section h3{color:var(--turq-dark);margin-top:0}
+  .ai-section textarea{width:100%;min-height:10rem;padding:.7rem;
+    border:1px solid var(--line);border-radius:10px;font:inherit;
+    resize:vertical;background:var(--turq-mist);font-size:.85rem;line-height:1.7;
+    font-family:Vazirmatn,Tahoma,system-ui,sans-serif}
+  .ai-section textarea:focus{outline:none;border-color:var(--turq);box-shadow:0 0 0 3px var(--turq-glow)}
+  .ai-response-box{margin-top:.8rem;border:1px dashed var(--line);
+    border-radius:10px;padding:.7rem}
+  .ai-response-box summary{cursor:pointer;font-weight:600;color:var(--turq-dark);font-size:.92rem}
+  .ai-response-box[open] summary{margin-bottom:.5rem}
+  .ai-response-box textarea{background:#fff;min-height:6rem}
+
+  /* تاریخچه */
+  .history-section{margin-top:1.5rem}
+  .history-item{border:1px solid var(--line);border-radius:10px;
+    padding:.6rem .9rem;margin-block:.5rem;background:#fff;transition:.15s}
+  .history-item:hover{border-color:var(--turq)}
+  .history-item.current{border-color:var(--turq);background:var(--turq-mist)}
+  .history-item summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:.5rem;
+    align-items:center;font-size:.9rem;list-style:none}
+  .history-item summary::-webkit-details-marker{display:none}
+  .history-date{font-weight:600;color:var(--turq-dark);font-variant-numeric:tabular-nums}
+  .history-zone{padding:.1rem .55rem;border-radius:99px;background:var(--turq-soft);
+    font-size:.78rem;color:var(--turq-dark)}
+  .history-total{font-variant-numeric:tabular-nums;color:var(--muted)}
+  .history-badge{background:var(--turq);color:#fff;padding:.1rem .55rem;
+    border-radius:99px;font-size:.72rem;margin-inline-start:auto}
+  .history-body{margin-top:.6rem;padding-top:.6rem;border-top:1px dashed var(--line);
+    font-size:.88rem}
+  .history-body p{margin:.3rem 0}
+  .ai-response-display{margin-top:.5rem;padding:.5rem .7rem;
+    background:var(--turq-mist);border-radius:8px}
+  .ai-response-display summary{cursor:pointer;font-size:.85rem;
+    color:var(--turq-dark);font-weight:600}
+  .ai-response-content{margin-top:.4rem;font-size:.85rem;
+    white-space:pre-wrap;color:var(--ink)}
+
+  .actions-row{margin-top:1.2rem;display:flex;gap:.6rem;flex-wrap:wrap}
+
+  /* Toast */
+  .toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--turq-dark);color:#fff;padding:.6rem 1.2rem;border-radius:999px;
+    font-size:.9rem;opacity:0;transition:opacity .3s, transform .3s;
+    pointer-events:none;z-index:100;box-shadow:0 8px 24px var(--turq-glow);
+    font-weight:600}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* چاپ */
+  @media print{
+    body{background:#fff;font-size:12px}
+    .wizard-header,.wizard-footer{display:none!important}
+    .wizard-body{padding:0;max-width:none}
+    .step{display:none!important;animation:none}
+    .step[data-step="6"]{display:block!important}
+    .card{box-shadow:none;border:1px solid #ccc}
+    .summary-block{break-inside:avoid;background:#fff}
+    .no-print,.ai-section,.history-item summary::-webkit-details-marker{display:none!important}
+    .radar-svg{max-width:280px}
+  }
+</style>
+</head>
+<body>
+
+<header class="wizard-header">
+  <div class="header-row">
+    <span class="brand">شناخت رفتار و نگرش مالی</span>
+    <span class="step-label" id="step-label">قدم ۱ از ۶</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+</header>
+
+<main class="wizard-body">
+
+  <!-- ===== ۱ ===== -->
+  <section class="step active" data-step="1">
+    <div class="card">
+      <h1>شناخت رفتار و نگرش مالی</h1>
+      <p class="lead">در ۱۰ دقیقه، نگرش مالی‌ات را می‌سنجی، دو سوگیری غالب خودت را نام می‌بری و یک عادت کوچک هفت‌روزه می‌سازی. در پایان، یک نمودار رادار می‌بینی که با جلسات بعدی‌ات مقایسه می‌شود.</p>
+      <div class="summary-block" style="margin-top:1rem">
+        <h3>مسیر</h3>
+        <p>۱) مقیاس نگرش (۵ گویه)</p>
+        <p>۲) تفسیر نمره</p>
+        <p>۳) دو سوگیری + مکانیزم مقابله</p>
+        <p>۴) عادت هفت‌روزه + بازتاب</p>
+        <p>۵) رادار + تاریخچه + گزارش AI</p>
+      </div>
+      <p class="hint" style="margin-top:1rem">🔒 داده‌ها فقط در مرورگر خودت ذخیره می‌شوند. جلسات قبلی برای مقایسه می‌مانند.</p>
+    </div>
+  </section>
+
+  <!-- ===== ۲ ===== -->
+  <section class="step" data-step="2">
+    <div class="card">
+      <h2>نگرش مالی‌ات را بسنج</h2>
+      <p class="lead">از ۱ (کاملاً مخالف) تا ۵ (کاملاً موافق). صادق باش؛ این آزمون نمره‌ی قبولی ندارد.</p>
+      <div id="scale-list"></div>
+      <div class="scale-status">
+        <span id="scale-count">۰ از ۵ پر شده</span>
+        <strong id="scale-total-preview">جمع: —</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ۳ ===== -->
+  <section class="step" data-step="3">
+    <div class="card">
+      <h2>این نمره چه معنایی دارد؟</h2>
+      <div class="result-hero">
+        <div class="big" id="result-total">—</div>
+        <div id="result-zone-badge"></div>
+      </div>
+      <div class="summary-block" style="margin-top:1rem">
+        <h3>تفسیر</h3>
+        <p id="result-interp">—</p>
+      </div>
+      <p class="hint" style="margin-top:1rem">این مقیاس آموزشی است، نه تشخیص روان‌شناختی. اگر اجتناب یا اضطراب مالی زندگی روزمره‌ات را مختل کرده، با مشاور صحبت کن.</p>
+    </div>
+  </section>
+
+  <!-- ===== ۴ ===== -->
+  <section class="step" data-step="4">
+    <div class="card">
+      <h2>دو سوگیری غالب خودت را انتخاب کن</h2>
+      <p class="lead">حداکثر دو مورد. بعد از انتخاب، مکانیزم مقابله‌ی کوچک خودت را بنویس (یا پیشنهاد ما را ویرایش کن).</p>
+      <div id="bias-list"></div>
+      <p class="hint" id="bias-status">۰ از ۲ انتخاب شده</p>
+    </div>
+  </section>
+
+  <!-- ===== ۵ ===== -->
+  <section class="step" data-step="5">
+    <div class="card">
+      <h2>یک عادت کوچک هفت‌روزه انتخاب کن</h2>
+      <p class="lead">عادت بزرگ و مبهم شکست می‌خورد. یکی از این‌ها را بردار یا عادت خودت را بنویس.</p>
+      <div class="habit-grid" id="habit-list"></div>
+      <div class="custom-habit" id="custom-habit">
+        <label for="habit-custom" style="font-size:.88rem;color:var(--muted);display:block;margin-bottom:.3rem">عادت خودت:</label>
+        <input id="habit-custom" type="text" placeholder="مثلاً هر شب قبل خواب، هزینه‌های امروز را ۲ دقیقه مرور می‌کنم">
+      </div>
+
+      <div class="reflection">
+        <h3>سه جمله‌ی بازتاب (اختیاری)</h3>
+        <p class="hint">می‌توانی الان بنویسی یا ۷ روز بعد پر کنی. در جلسه‌ی بعد قابل ویرایش است.</p>
+        <textarea data-ref="ref1" placeholder="۱) چه چیزی برایم سخت است…"></textarea>
+        <textarea data-ref="ref2" placeholder="۲) چه چیزی آسان است…" style="margin-top:.5rem"></textarea>
+        <textarea data-ref="ref3" placeholder="۳) هفته‌ی بعد چه تغییری می‌دهم…" style="margin-top:.5rem"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ۶ ===== -->
+  <section class="step" data-step="6">
+    <div class="card">
+      <h2>نقشه‌ی تو</h2>
+      <p class="lead">این جلسه به‌طور خودکار در تاریخچه ذخیره شد. نمودار، جلسه‌ی فعلی (پر) و جلسات قبل (خط‌چین) را نشان می‌دهد.</p>
+
+      <div class="radar-wrap">
+        <div id="radar-chart"></div>
+        <div class="radar-legend" id="radar-legend"></div>
+        <p class="hint" style="margin-top:.6rem">هر رأس یک بُعد از نگرش است. بزرگ‌تر = سالم‌تر (۱ = ضعیف، ۵ = قوی).</p>
+      </div>
+
+      <div id="summary-content" class="summary-grid"></div>
+
+      <!-- AI -->
+      <div class="ai-section no-print">
+        <h3>📋 گزارش برای AI</h3>
+        <p class="hint">این متن را کپی کن و به ChatGPT / Claude / Gemini بده. سؤال راهنما در انتهای متن هست.</p>
+        <textarea id="ai-report-text" readonly></textarea>
+        <div class="actions-row">
+          <button type="button" class="btn primary" id="btn-copy-ai">کپی گزارش</button>
+        </div>
+
+        <details class="ai-response-box" id="ai-response-box">
+          <summary>💬 جواب AI را اینجا ذخیره کن (اختیاری)</summary>
+          <p class="hint">پاسخ AI را کپی کن و اینجا بگذار. برای این جلسه ذخیره می‌شود و در جلسات بعد قابل بازبینی است.</p>
+          <textarea id="ai-response-text" placeholder="جواب AI را اینجا کپی کن…"></textarea>
+          <div class="actions-row">
+            <button type="button" class="btn primary" id="btn-save-ai">ذخیره‌ی جواب</button>
+          </div>
+        </details>
+      </div>
+
+      <!-- تاریخچه -->
+      <div class="history-section">
+        <h3>📚 تاریخچه‌ی جلسات</h3>
+        <p class="hint">هر جلسه با تاریخ، نمره و جواب AI ذخیره‌شده‌اش. برای دیدن جزئیات، باز کن.</p>
+        <div id="history-list"></div>
+      </div>
+
+      <div class="actions-row no-print">
+        <button type="button" class="btn primary" id="btn-print">چاپ / PDF</button>
+        <button type="button" class="btn" id="btn-reset">شروع دوباره</button>
+        <button type="button" class="btn ghost" id="btn-clear-history">پاک‌کردن تاریخچه</button>
+      </div>
+
+      <p class="hint" style="margin-top:1rem">این ویزارد توصیه‌ی مالی یا روان‌شناختی شخصی نیست. داده‌ها در مرورگر خودت می‌مانند.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wizard-footer">
+  <div class="footer-inner">
+    <button type="button" class="btn ghost" id="btn-prev">قبلی</button>
+    <button type="button" class="btn primary" id="btn-next">بعدی</button>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============ helpers ============ */
+  const FA = n => (n||0).toLocaleString('fa-IR');
+  const TOTAL_STEPS = 6;
+  const STATE_KEY = 'fbw:state:v3';
+  const HISTORY_KEY = 'fbw:history:v3';
+  const EMOJIS = ['👀','⏳','🎯','💬','🌱'];
+  const AXIS_NAMES = ['نگاه','صبر','عاملیت','گفت‌وگو','تغییر'];
+  const BIAS_NAMES = { present:'حال‌گرایی', mental:'حسابداری ذهنی', avoid:'اجتناب', shame:'شرم پولی' };
+  const HABIT_NAMES = { look5:'نگاه ۵ دقیقه‌ای', delay24:'فاصله‌ی ۲۴ ساعته', rule10:'قانون یک‌سان', custom:'عادت خودم' };
+
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function formatDate(iso){
+    const d = new Date(iso);
+    try {
+      return new Intl.DateTimeFormat('fa-IR', {year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+    } catch(e){ return d.toLocaleDateString('fa-IR'); }
+  }
+  function escapeHtml(s){
+    return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  /* ============ data ============ */
+  const scaleItems = [
+    'پول موضوعی است که ترجیح می‌دهم به آن فکر نکنم',
+    'اگر امروز چیزی بخواهم، سخت است صبر کنم',
+    'احساس می‌کنم وضع مالی‌ام بیشتر شانس است تا انتخاب',
+    'درباره‌ی پول با کسی صحبت نمی‌کنم',
+    'تغییر عادت مالی برایم تقریباً غیرممکن است'
+  ];
+  const biasesData = [
+    { id:'present', title:'حال‌گرایی', desc:'پاداش امروز بزرگ‌تر از فردا دیده می‌شود.',
+      suggestion:'برای هر خرید بالای سقف خودم، ۲۴ ساعت صبر می‌کنم.' },
+    { id:'mental', title:'حسابداری ذهنی', desc:'پول در پاکت‌های ذهنی جدا می‌شود (عیدی، حقوق، قرض).',
+      suggestion:'هر ورودی، صرف‌نظر از منبعش، اول ۱۰٪ به سطل آینده می‌رود.' },
+    { id:'avoid', title:'اجتناب', desc:'صورت‌حساب را باز نمی‌کنم، موجودی را چک نمی‌کنم.',
+      suggestion:'هر روز صبح ۵ دقیقه، بدون تصمیم‌گیری، فقط نگاه می‌کنم.' },
+    { id:'shame', title:'شرم پولی', desc:'احساس می‌کنم «نباید» در این وضعیت باشم.',
+      suggestion:'هر بار شرم سراغم آمد، می‌نویسم: «وضعیت من هویت من نیست.»' }
+  ];
+  const habitsData = [
+    { id:'look5', title:'نگاه ۵ دقیقه‌ای', desc:'هر روز صبح موجودی و یک هزینه را چک می‌کنم' },
+    { id:'delay24', title:'فاصله‌ی ۲۴ ساعته', desc:'هر خرید غیرضروری بالای سقف را ۲۴ ساعت عقب می‌اندازم' },
+    { id:'rule10', title:'قانون یک‌سان', desc:'هر ورودی، اول ۱۰٪ به سطل آینده' },
+    { id:'custom', title:'عادت خودم', desc:'یک عادت کوچک و مشخص می‌نویسم' }
+  ];
+
+  /* ============ state ============ */
+  const defaultState = {
+    step: 1,
+    scale: [null,null,null,null,null],
+    biases: [],
+    copings: {},
+    habit: '',
+    habitText: '',
+    refs: { ref1:'', ref2:'', ref3:'' }
+  };
+  let state = loadState();
+  let currentSnapshot = null;
+
+  function loadState(){
+    try {
+      const raw = localStorage.getItem(STATE_KEY);
+      if(!raw) return clone(defaultState);
+      return Object.assign(clone(defaultState), JSON.parse(raw));
+    } catch(e){ return clone(defaultState); }
+  }
+  function saveState(){
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch(e){}
+  }
+
+  /* ============ history ============ */
+  function getHistory(){
+    try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); }
+    catch(e){ return []; }
+  }
+  function setHistory(h){
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch(e){}
+  }
+  function buildSnapshot(){
+    return {
+      id: Date.now(),
+      date: new Date().toISOString(),
+      total: state.scale.reduce((a,b) => a + (b||0), 0),
+      raw: [...state.scale],
+      health: state.scale.map(v => 6 - v),
+      biases: [...state.biases],
+      copings: {...state.copings},
+      habit: state.habit,
+      habitText: state.habitText,
+      refs: {...state.refs},
+      aiResponse: ''
+    };
+  }
+  function snapshotsMatch(a, b){
+    return JSON.stringify(a.raw) === JSON.stringify(b.raw) &&
+           JSON.stringify([...a.biases].sort()) === JSON.stringify([...b.biases].sort()) &&
+           a.habit === b.habit &&
+           (a.habitText||'') === (b.habitText||'') &&
+           JSON.stringify(a.refs||{}) === JSON.stringify(b.refs||{});
+  }
+  function ensureCurrentSnapshot(){
+    const history = getHistory();
+    const fresh = buildSnapshot();
+    const last = history[history.length - 1];
+    if(last && snapshotsMatch(last, fresh)){
+      currentSnapshot = last;
+      return last;
+    }
+    history.push(fresh);
+    if(history.length > 20) history.shift();
+    setHistory(history);
+    currentSnapshot = fresh;
+    return fresh;
+  }
+
+  /* ============ DOM refs ============ */
+  const steps     = document.querySelectorAll('.step');
+  const label     = document.getElementById('step-label');
+  const fill      = document.getElementById('progress-fill');
+  const btnPrev   = document.getElementById('btn-prev');
+  const btnNext   = document.getElementById('btn-next');
+  const btnPrint  = document.getElementById('btn-print');
+  const btnReset  = document.getElementById('btn-reset');
+  const btnClearH = document.getElementById('btn-clear-history');
+  const btnCopyAI = document.getElementById('btn-copy-ai');
+  const btnSaveAI = document.getElementById('btn-save-ai');
+  const toast     = document.getElementById('toast');
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  /* ============ validation ============ */
+  function validateStep(n){
+    if(n === 2) return state.scale.every(v => v !== null);
+    if(n === 4) return state.biases.length === 2 &&
+                       state.biases.every(b => (state.copings[b]||'').trim().length > 0);
+    if(n === 5) return !!state.habit &&
+                       (state.habit !== 'custom' || (state.habitText||'').trim().length > 0);
+    return true;
+  }
+
+  /* ============ nav ============ */
+  function render(){
+    steps.forEach(s => s.classList.toggle('active', +s.dataset.step === state.step));
+    label.textContent = `قدم ${FA(state.step)} از ${FA(TOTAL_STEPS)}`;
+    fill.style.width = (state.step / TOTAL_STEPS * 100) + '%';
+    btnPrev.disabled = state.step === 1;
+
+    if(state.step === TOTAL_STEPS){
+      btnNext.textContent = 'پایان';
+      btnNext.disabled = true;
+    } else if(state.step === TOTAL_STEPS - 1){
+      btnNext.textContent = 'دیدن نقشه';
+      btnNext.disabled = !validateStep(state.step);
+    } else {
+      btnNext.textContent = 'بعدی';
+      btnNext.disabled = !validateStep(state.step);
+    }
+
+    if(state.step === 3) renderResult();
+    if(state.step === TOTAL_STEPS) renderSummary();
+
+    try { window.scrollTo({top:0, behavior:'smooth'}); } catch(e){ window.scrollTo(0,0); }
+  }
+
+  function goNext(){
+    if(!validateStep(state.step)) return;
+    if(state.step < TOTAL_STEPS){
+      state.step++;
+      saveState();
+      render();
+    }
+  }
+  function goPrev(){
+    if(state.step > 1){
+      state.step--;
+      saveState();
+      render();
+    }
+  }
+  function resetWizard(){
+    if(!confirm('جلسه‌ی فعلی بازنشانی شود؟ تاریخچه‌ی جلسات قبلی حفظ می‌شود.')) return;
+    state = clone(defaultState);
+    saveState();
+    location.reload();
+  }
+  function clearHistory(){
+    if(!confirm('همه‌ی تاریخچه پاک شود؟ این کار برگشت‌پذیر نیست.')) return;
+    try { localStorage.removeItem(HISTORY_KEY); } catch(e){}
+    location.reload();
+  }
+
+  btnPrev.addEventListener('click', goPrev);
+  btnNext.addEventListener('click', goNext);
+  btnPrint.addEventListener('click', () => window.print());
+  btnReset.addEventListener('click', resetWizard);
+  btnClearH.addEventListener('click', clearHistory);
+
+  /* ============ step 2 ============ */
+  const scaleList = document.getElementById('scale-list');
+  scaleItems.forEach((text, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'scale-item';
+    wrap.innerHTML = `
+      <p class="scale-q">${FA(i+1)}. ${text}</p>
+      <div class="scale-options">
+        ${[1,2,3,4,5].map(v => `
+          <label>
+            <input type="radio" name="s${i}" value="${v}" ${state.scale[i]===v?'checked':''}>
+            <span>${FA(v)}</span>
+          </label>`).join('')}
+      </div>`;
+    scaleList.appendChild(wrap);
+  });
+  scaleList.addEventListener('change', e => {
+    const t = e.target;
+    if(t.name && t.name.charAt(0) === 's' && t.checked){
+      const i = +t.name.slice(1);
+      state.scale[i] = +t.value;
+      saveState();
+      updateScaleUI();
+      btnNext.disabled = !validateStep(2);
+    }
+  });
+  function updateScaleUI(){
+    const count = state.scale.filter(v => v !== null).length;
+    const total = state.scale.reduce((a,b) => a + (b||0), 0);
+    document.getElementById('scale-count').textContent = `${FA(count)} از ۵ پر شده`;
+    document.getElementById('scale-total-preview').textContent =
+      count === 5 ? `جمع: ${FA(total)} از ۲۵` : 'جمع: —';
+  }
+  updateScaleUI();
+
+  /* ============ step 3 ============ */
+  function renderResult(){
+    const total = state.scale.reduce((a,b) => a + (b||0), 0);
+    document.getElementById('result-total').textContent = FA(total);
+    const badge = document.getElementById('result-zone-badge');
+    const interp = document.getElementById('result-interp');
+    let zone, labelText, text;
+    if(total <= 10){
+      zone='green'; labelText='نگرش فعال';
+      text='تمرکزت را بگذار روی سیستم و تداوم. ساختار سه سطل و یک عادت کوچک، بهترین قدم بعدی است.';
+    } else if(total <= 17){
+      zone='orange'; labelText='نگرش دوسوگرا';
+      text='یک سوگیری غالب داری که در قدم بعد نامش را می‌بریم. مکانیزم مقابله‌ی کوچک، مهم‌تر از تصمیم بزرگ است.';
+    } else {
+      zone='red'; labelText='نگرش اجتنابی / شرم‌محور';
+      text='اول باید بار شرم را کم کنی، وگرنه هر بودجه‌ای رها می‌شود. جمله‌ی «وضعیت من هویت من نیست» را جدی بگیر و یک عادت بسیار کوچک انتخاب کن.';
+    }
+    badge.className = 'zone ' + zone;
+    badge.textContent = labelText;
+    interp.textContent = text;
+  }
+
+  /* ============ step 4 ============ */
+  const biasList = document.getElementById('bias-list');
+  biasesData.forEach(b => {
+    const card = document.createElement('div');
+    card.className = 'bias-card';
+    card.dataset.bias = b.id;
+    const isSelected = state.biases.includes(b.id);
+    if(isSelected) card.classList.add('selected');
+    const copingVal = (state.copings[b.id] || b.suggestion).replace(/"/g,'&quot;');
+    card.innerHTML = `
+      <label class="main">
+        <input type="checkbox" ${isSelected ? 'checked' : ''}>
+        <div>
+          <strong>${b.title}</strong>
+          <p class="desc">${b.desc}</p>
+        </div>
+      </label>
+      <div class="coping">
+        <label>مکانیزم مقابله‌ی من:</label>
+        <input type="text" value="${copingVal}" placeholder="${b.suggestion}">
+      </div>`;
+    biasList.appendChild(card);
+
+    const cb  = card.querySelector('input[type=checkbox]');
+    const inp = card.querySelector('.coping input');
+
+    cb.addEventListener('change', () => {
+      if(cb.checked){
+        if(state.biases.length >= 2){ cb.checked = false; return; }
+        if(!state.biases.includes(b.id)) state.biases.push(b.id);
+        if(!state.copings[b.id]) state.copings[b.id] = b.suggestion;
+        inp.value = state.copings[b.id];
+      } else {
+        state.biases = state.biases.filter(x => x !== b.id);
+      }
+      saveState();
+      updateBiasUI();
+    });
+    inp.addEventListener('input', () => {
+      state.copings[b.id] = inp.value;
+      saveState();
+      btnNext.disabled = !validateStep(4);
+    });
+  });
+  function updateBiasUI(){
+    document.querySelectorAll('.bias-card').forEach(c => {
+      const id = c.dataset.bias;
+      const on = state.biases.includes(id);
+      c.classList.toggle('selected', on);
+      c.classList.toggle('disabled', !on && state.biases.length >= 2);
+      c.querySelector('input[type=checkbox]').checked = on;
+    });
+    document.getElementById('bias-status').textContent =
+      `${FA(state.biases.length)} از ۲ انتخاب شده`;
+    btnNext.disabled = !validateStep(4);
+  }
+  updateBiasUI();
+
+  /* ============ step 5: habit + refs ============ */
+  const habitList = document.getElementById('habit-list');
+  const customWrap = document.getElementById('custom-habit');
+  const customInp = document.getElementById('habit-custom');
+
+  habitsData.forEach(h => {
+    const card = document.createElement('label');
+    card.className = 'habit-card' + (state.habit === h.id ? ' selected' : '');
+    card.innerHTML = `
+      <input type="radio" name="habit" value="${h.id}" ${state.habit === h.id ? 'checked' : ''}>
+      <div>
+        <strong>${h.title}</strong>
+        <p class="desc">${h.desc}</p>
+      </div>`;
+    habitList.appendChild(card);
+  });
+  habitList.addEventListener('change', e => {
+    const t = e.target;
+    if(t.name !== 'habit' || !t.checked) return;
+    state.habit = t.value;
+    document.querySelectorAll('.habit-card').forEach(c => {
+      c.classList.toggle('selected', c.querySelector('input').checked);
+    });
+    customWrap.classList.toggle('show', state.habit === 'custom');
+    saveState();
+    btnNext.disabled = !validateStep(5);
+  });
+  customInp.value = state.habitText || '';
+  customInp.addEventListener('input', () => {
+    state.habitText = customInp.value;
+    saveState();
+    btnNext.disabled = !validateStep(5);
+  });
+  if(state.habit === 'custom') customWrap.classList.add('show');
+
+  document.querySelectorAll('textarea[data-ref]').forEach(el => {
+    const k = el.dataset.ref;
+    el.value = state.refs[k] || '';
+    el.addEventListener('input', () => {
+      state.refs[k] = el.value;
+      saveState();
+    });
+  });
+
+  /* ============ step 6: radar ============ */
+  function buildRadarSVG(sessions){
+    const W = 360, H = 360;
+    const cx = W/2, cy = H/2;
+    const R = 118;
+    const N = 5;
+    const angles = Array.from({length:N}, (_,i) => -Math.PI/2 + i*2*Math.PI/N);
+    const pt = (i, ratio) => [
+      cx + R*ratio*Math.cos(angles[i]),
+      cy + R*ratio*Math.sin(angles[i])
+    ];
+    const poly = values => values.map((v,i) => {
+      const [x,y] = pt(i, Math.max(0.06, v/5));
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+
+    let svg = `<svg viewBox="0 0 ${W} ${H}" class="radar-svg" role="img" aria-label="نمودار رادار نگرش مالی">`;
+
+    // concentric
+    for(let lvl=1; lvl<=5; lvl++){
+      const pts = Array.from({length:N}, (_,i) => {
+        const [x,y] = pt(i, lvl/5);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      svg += `<polygon points="${pts}" fill="none" stroke="${lvl===5?'#9ecfc7':'#e0f0ec'}" stroke-width="${lvl===5?1.5:1}" />`;
+    }
+    // axes
+    for(let i=0;i<N;i++){
+      const [x,y] = pt(i, 1);
+      svg += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#c9e6e0" stroke-width="1" />`;
+    }
+    // past sessions (last 3 before current)
+    const past = sessions.slice(0,-1).slice(-3);
+    past.forEach((s, idx) => {
+      const opacity = 0.3 + idx * 0.18;
+      const health = s.health || (s.raw||[]).map(v => 6 - v);
+      svg += `<polygon points="${poly(health)}" fill="rgba(0,0,0,0)" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="4,3" opacity="${opacity}" />`;
+    });
+    // current (last)
+    if(sessions.length > 0){
+      const cur = sessions[sessions.length - 1];
+      const health = cur.health || (cur.raw||[]).map(v => 6 - v);
+      svg += `<polygon points="${poly(health)}" fill="rgba(20,184,166,0.25)" stroke="#0f766e" stroke-width="2.4" stroke-linejoin="round" />`;
+      health.forEach((v,i) => {
+        const [x,y] = pt(i, v/5);
+        svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#14b8a6" stroke="#fff" stroke-width="2" />`;
+      });
+    }
+    // emoji labels
+    for(let i=0;i<N;i++){
+      const [x,y] = pt(i, 1.16);
+      const sinA = Math.sin(angles[i]);
+      const dy = sinA < -0.5 ? '-0.75em' : sinA > 0.5 ? '0.85em' : '0.35em';
+      svg += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dy="${dy}" font-size="22" class="radar-emoji">${EMOJIS[i]}</text>`;
+    }
+    svg += `</svg>`;
+    return svg;
+  }
+
+  function renderRadarLegend(sessions){
+    const past = sessions.slice(0,-1).slice(-3);
+    let html = '';
+    past.forEach(s => {
+      html += `<span class="legend-row"><span class="legend-line dashed"></span>${formatDate(s.date)} · ${FA(s.total)}/۲۵</span>`;
+    });
+    if(sessions.length > 0){
+      const cur = sessions[sessions.length - 1];
+      html += `<span class="legend-row"><span class="legend-line solid"></span><strong>این جلسه</strong> · ${FA(cur.total)}/۲۵</span>`;
+    }
+    return html;
+  }
+
+  /* ============ step 6: summary ============ */
+  function renderSummary(){
+    currentSnapshot = ensureCurrentSnapshot();
+    const history = getHistory();
+    const total = currentSnapshot.total;
+    const chosen = biasesData.filter(b => currentSnapshot.biases.includes(b.id));
+    const habitLabel = currentSnapshot.habit === 'custom'
+      ? (currentSnapshot.habitText || 'عادت سفارشی')
+      : (HABIT_NAMES[currentSnapshot.habit] || '—');
+
+    // radar
+    document.getElementById('radar-chart').innerHTML = buildRadarSVG(history);
+    document.getElementById('radar-legend').innerHTML = renderRadarLegend(history);
+
+    // summary blocks
+    const zoneText = total <= 10 ? 'نگرش فعال' : total <= 17 ? 'دوسوگرا' : 'اجتنابی/شرم‌محور';
+    const healthList = currentSnapshot.health.map((v,i) =>
+      `<p>${EMOJIS[i]} ${AXIS_NAMES[i]}: <strong>${FA(v)}</strong> / ۵</p>`).join('');
+    const biasesHtml = chosen.length
+      ? chosen.map(b => `<p><strong>${b.title}:</strong> ${escapeHtml(currentSnapshot.copings[b.id] || '—')}</p>`).join('')
+      : '<p>—</p>';
+
+    document.getElementById('summary-content').innerHTML = `
+      <div class="summary-block">
+        <h3>نگرش مالی</h3>
+        <p>جمع نمره: <strong>${FA(total)} از ۲۵</strong></p>
+        <p>${zoneText}</p>
+      </div>
+      <div class="summary-block">
+        <h3>ابعاد</h3>
+        ${healthList}
+      </div>
+      <div class="summary-block">
+        <h3>دو سوگیری غالب</h3>
+        ${biasesHtml}
+      </div>
+      <div class="summary-block">
+        <h3>عادت هفت‌روزه</h3>
+        <p>${escapeHtml(habitLabel)}</p>
+      </div>
+    `;
+
+    // AI report
+    document.getElementById('ai-report-text').value = generateAIReport(currentSnapshot);
+    // AI response for current
+    document.getElementById('ai-response-text').value = currentSnapshot.aiResponse || '';
+
+    // history
+    renderHistory();
+  }
+
+  /* ============ step 6: AI report ============ */
+  function generateAIReport(s){
+    const zoneText = s.total <= 10 ? 'نگرش فعال' : s.total <= 17 ? 'نگرش دوسوگرا' : 'نگرش اجتنابی/شرم‌محور';
+    let r = `سلام. این گزارش نگرش مالی من است. لطفاً تحلیل کن و دو پیشنهاد کوچک و عملی برای هفته‌ی آینده بده.\n\n`;
+    r += `📅 تاریخ: ${formatDate(s.date)}\n`;
+    r += `📊 نمره‌ی کل: ${s.total} از ۲۵ — ${zoneText}\n\n`;
+    r += `ابعاد نگرش (۱ = ضعیف، ۵ = قوی):\n`;
+    s.health.forEach((v,i) => { r += `${EMOJIS[i]} ${AXIS_NAMES[i]}: ${v}\n`; });
+    r += `\nسوگیری‌های غالب و مکانیزم مقابله:\n`;
+    if(s.biases.length === 0) r += `—\n`;
+    s.biases.forEach((b, idx) => {
+      r += `${idx+1}. ${BIAS_NAMES[b] || b}: ${s.copings[b] || '—'}\n`;
+    });
+    r += `\nعادت هفت‌روزه: ${s.habit === 'custom' ? (s.habitText || '—') : (HABIT_NAMES[s.habit] || '—')}\n`;
+    r += `\nبازتاب:\n`;
+    r += `- سخت: ${s.refs?.ref1 || '—'}\n`;
+    r += `- آسان: ${s.refs?.ref2 || '—'}\n`;
+    r += `- تغییر هفته‌ی بعد: ${s.refs?.ref3 || '—'}\n`;
+    r += `\nلطفاً:\n`;
+    r += `۱. با توجه به نمراتم، کدام بُعد بیشترین اولویت بهبود را دارد؟ چرا؟\n`;
+    r += `۲. یک پیشنهاد کوچک و مشخص برای هفته‌ی آینده بده که با وضعیت فعلی من هم‌خوان باشد.\n`;
+    r += `۳. از توصیه‌ی مالی عمومی پرهیز کن؛ روی رفتار و نگرش تمرکز کن.\n`;
+    return r;
+  }
+
+  async function copyAIReport(){
+    const ta = document.getElementById('ai-report-text');
+    try {
+      await navigator.clipboard.writeText(ta.value);
+      showToast('گزارش کپی شد ✓');
+    } catch(e){
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('گزارش کپی شد ✓');
+      } catch(err){
+        showToast('کپی نشد؛ دستی انتخاب کن');
+      }
+    }
+  }
+  btnCopyAI.addEventListener('click', copyAIReport);
+
+  /* ============ step 6: AI response save ============ */
+  btnSaveAI.addEventListener('click', () => {
+    const history = getHistory();
+    if(history.length === 0){ showToast('جلسه‌ای ذخیره نشده'); return; }
+    const last = history[history.length - 1];
+    last.aiResponse = document.getElementById('ai-response-text').value;
+    setHistory(history);
+    currentSnapshot = last;
+    showToast('جواب AI ذخیره شد ✓');
+    renderHistory();
+  });
+
+  /* ============ step 6: history list ============ */
+  function renderHistory(){
+    const history = getHistory();
+    const list = document.getElementById('history-list');
+    if(history.length === 0){
+      list.innerHTML = '<p class="hint">هنوز جلسه‌ای ذخیره نشده.</p>';
+      return;
+    }
+    const items = [...history].reverse();
+    list.innerHTML = items.map((s, idx) => {
+      const isCurrent = idx === 0;
+      const zoneText = s.total <= 10 ? 'فعال' : s.total <= 17 ? 'دوسوگرا' : 'اجتنابی';
+      const health = s.health || (s.raw||[]).map(v => 6 - v);
+      const axisLine = health.map((v,i) => `${EMOJIS[i]} ${v}`).join(' · ');
+      const biasLine = (s.biases||[]).length
+        ? s.biases.map(b => BIAS_NAMES[b] || b).join(' · ')
+        : '—';
+      const habitLine = s.habit === 'custom'
+        ? (s.habitText || '—')
+        : (HABIT_NAMES[s.habit] || '—');
+      const aiBlock = s.aiResponse
+        ? `<details class="ai-response-display"><summary>💬 جواب AI ذخیره‌شده</summary><div class="ai-response-content">${escapeHtml(s.aiResponse)}</div></details>`
+        : '';
+      return `
+        <details class="history-item ${isCurrent?'current':''}">
+          <summary>
+            <span class="history-date">${formatDate(s.date)}</span>
+            <span class="history-zone">${zoneText}</span>
+            <span class="history-total">${FA(s.total)}/۲۵</span>
+            ${isCurrent?'<span class="history-badge">جلسه‌ی فعلی</span>':''}
+          </summary>
+          <div class="history-body">
+            <p><strong>ابعاد:</strong> ${axisLine}</p>
+            <p><strong>سوگیری‌ها:</strong> ${biasLine}</p>
+            <p><strong>عادت:</strong> ${escapeHtml(habitLine)}</p>
+            ${aiBlock}
+          </div>
+        </details>`;
+    }).join('');
+  }
+
+  /* ============ keyboard ============ */
+  document.addEventListener('keydown', e => {
+    if(e.target.matches('input,textarea,select')) return;
+    if(e.key === 'ArrowLeft'  || e.key === 'Enter') goNext();
+    if(e.key === 'ArrowRight') goPrev();
+  });
+
+  /* ============ boot ============ */
+  render();
+})();
+</script>
+</body>
+</html>
